@@ -10,8 +10,8 @@ import {
 } from "@registry/uarui/ui/card";
 import { Input } from "@registry/uarui/ui/input";
 import { Label } from "@registry/uarui/ui/label";
-import { CliInstallTabs } from "@/components/docs/cli-install-tabs";
 import { DataTableHeroDemo } from "@/components/docs/data-table-demos";
+import { HeroQuickstartTabs } from "@/components/docs/hero-quickstart-tabs";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { DICTIONARIES, type Locale, withLocale } from "@/i18n/dictionaries";
@@ -70,9 +70,9 @@ export function HomeView({ locale }: { locale: Locale }) {
               </Button>
             </div>
 
-            {/* Quick CLI strip */}
+            {/* Quick setup: components.json + AI Agent Prompt */}
             <div className="mt-12 w-full max-w-2xl text-left">
-              <CliInstallTabs item="data-table" locale={locale} />
+              <HeroQuickstartTabs locale={locale} />
             </div>
           </div>
         </section>
