@@ -32,9 +32,18 @@ export function HeroQuickstartTabs({ locale }: { locale: Locale }) {
   const activeValue = tab === "registry" ? REGISTRY_SNIPPET : agentPrompt;
   const viewPromptLabel = locale === "pt" ? "Ver prompt" : "View prompt";
   const hidePromptLabel = locale === "pt" ? "Ocultar" : "Hide";
+  const helperText =
+    tab === "registry"
+      ? locale === "pt"
+        ? "Adicione o UarUI no seu components.json do shadcn."
+        : "Add UarUI to your shadcn components.json."
+      : locale === "pt"
+        ? "Copie este prompt e peça para o seu agente de IA configurar o UarUI."
+        : "Copy this prompt and ask your AI agent to set up UarUI for you.";
 
   return (
-    <div className="overflow-hidden rounded-md border border-border bg-[#1a1b1f] text-[#eceef0] shadow-sm">
+    <div className="flex flex-col gap-2.5">
+      <div className="overflow-hidden rounded-md border border-border bg-[#1a1b1f] text-[#eceef0] shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-2">
         <div
           role="tablist"
@@ -122,6 +131,11 @@ export function HeroQuickstartTabs({ locale }: { locale: Locale }) {
           )}
         </div>
       )}
+      </div>
+
+      <p className="text-center text-[13px] text-muted-foreground">
+        {helperText}
+      </p>
     </div>
   );
 }

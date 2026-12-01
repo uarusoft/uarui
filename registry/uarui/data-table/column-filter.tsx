@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { FILTER_OPS, defaultOp, isFilterActive, kindOf } from '@/lib/data-table/query'
 import type { ColumnFilter, ColumnSchema, FilterOp, FilterValue } from '@/lib/data-table/types'
 import { cn } from '@/lib/utils'
@@ -15,9 +16,6 @@ type Props<T> = {
   labels: DataTableLabels
   onApply: (filter: ColumnFilter | null) => void
 }
-
-const selectClass =
-  'h-8 w-full rounded-sm border border-input bg-transparent px-2 text-[13px] outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25'
 
 function initialValue(op: FilterOp, kind: ReturnType<typeof kindOf>, current?: FilterValue): FilterValue {
   if (current !== undefined) return current
@@ -54,7 +52,7 @@ export function ColumnFilterEditor<T>({ schema, filter, labels, onApply }: Props
 
   return (
     <form
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-2.5"
       onSubmit={(event) => {
         event.preventDefault()
         apply()
@@ -62,26 +60,36 @@ export function ColumnFilterEditor<T>({ schema, filter, labels, onApply }: Props
     >
       {kind !== 'boolean' && (
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${uid}-op`} className="text-xs font-medium text-muted-foreground">
+          <span id={`${uid}-op`} className="text-[12px] font-medium text-muted-foreground">
             {schema.header}
-          </label>
-          <select
-            id={`${uid}-op`}
+          </span>
+          <Select
             value={op}
-            onChange={(event) => changeOp(event.target.value as FilterOp)}
-            className={selectClass}
+            onValueChange={(next) => {
+              if (next) changeOp(next as FilterOp)
+            }}
           >
-            {FILTER_OPS[kind].map((candidate) => (
-              <option key={candidate} value={candidate}>
-                {labels.ops[candidate as keyof typeof labels.ops]}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              aria-labelledby={`${uid}-op`}
+              className="h-8 w-full bg-card px-2.5 text-[13px]"
+            >
+              <SelectValue>
+                {labels.ops[op as keyof typeof labels.ops]}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent align="start" alignItemWithTrigger={false} className="min-w-[180px]">
+              {FILTER_OPS[kind].map((candidate) => (
+                <SelectItem key={candidate} value={candidate} className="text-[13px]">
+                  {labels.ops[candidate as keyof typeof labels.ops]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       )}
 
       {kind === 'select' && (
-        <ul className="-mx-1 flex max-h-56 flex-col overflow-y-auto" role="group" aria-label={labels.valuesFor(schema.header)}>
+        <ul className="no-scrollbar -mx-1 flex max-h-56 flex-col overflow-y-auto" role="group" aria-label={labels.valuesFor(schema.header)}>
           {(schema.options ?? []).map((option) => {
             const selected = Array.isArray(value) && value.includes(option.value)
             const id = `${uid}-${option.value}`
@@ -89,7 +97,7 @@ export function ColumnFilterEditor<T>({ schema, filter, labels, onApply }: Props
               <li key={option.value}>
                 <label
                   htmlFor={id}
-                  className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1.5 text-[13px] hover:bg-muted"
+                  className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-[13px] transition-colors hover:bg-muted"
                 >
                   <Checkbox
                     id={id}
@@ -144,12 +152,12 @@ export function ColumnFilterEditor<T>({ schema, filter, labels, onApply }: Props
           value={typeof value === 'string' ? value : ''}
           onChange={(event) => setValue(event.target.value)}
           placeholder={kind === 'text' ? labels.value : undefined}
-          className="tabular-nums"
+          className="h-8 bg-card px-2.5 py-1 text-[13px] tabular-nums"
         />
       )}
 
       {(kind === 'number' || kind === 'date') && op === 'between' && (
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-1.5">
           <Input
             type={inputType}
             autoFocus
@@ -157,7 +165,7 @@ export function ColumnFilterEditor<T>({ schema, filter, labels, onApply }: Props
             placeholder={kind === 'date' ? labels.from : labels.min}
             value={rangeValue[0] ?? ''}
             onChange={(event) => setValue([event.target.value, rangeValue[1] ?? ''])}
-            className="tabular-nums"
+            className="h-8 bg-card px-2.5 py-1 text-[13px] tabular-nums"
           />
           <Input
             type={inputType}
@@ -165,16 +173,16 @@ export function ColumnFilterEditor<T>({ schema, filter, labels, onApply }: Props
             placeholder={kind === 'date' ? labels.to : labels.max}
             value={rangeValue[1] ?? ''}
             onChange={(event) => setValue([rangeValue[0] ?? '', event.target.value])}
-            className="tabular-nums"
+            className="h-8 bg-card px-2.5 py-1 text-[13px] tabular-nums"
           />
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-2">
-        <Button type="button" variant="ghost" onClick={() => onApply(null)} disabled={!filter}>
+      <div className="flex items-center justify-between gap-2 pt-0.5">
+        <Button type="button" variant="ghost" size="xs" onClick={() => onApply(null)} disabled={!filter}>
           {labels.clear}
         </Button>
-        <Button type="submit">
+        <Button type="submit" size="xs">
           {labels.apply}
         </Button>
       </div>

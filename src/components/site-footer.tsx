@@ -45,6 +45,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             {dict.footer.components}
           </Link>
           <a
+            href="/llms.txt"
+            className="transition-colors hover:text-foreground"
+          >
+            LLMs
+          </a>
+          <a
             href="https://github.com/uarusoft/uarui"
             target="_blank"
             rel="noreferrer"
