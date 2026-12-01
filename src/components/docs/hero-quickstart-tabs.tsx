@@ -26,9 +26,12 @@ const AGENT_PROMPTS: Record<Locale, string> = {
 export function HeroQuickstartTabs({ locale }: { locale: Locale }) {
   const copyDict = DICTIONARIES[locale].docs.component;
   const [tab, setTab] = useState<"registry" | "agent">("registry");
+  const [promptExpanded, setPromptExpanded] = useState(false);
 
   const agentPrompt = AGENT_PROMPTS[locale];
   const activeValue = tab === "registry" ? REGISTRY_SNIPPET : agentPrompt;
+  const viewPromptLabel = locale === "pt" ? "Ver prompt" : "View prompt";
+  const hidePromptLabel = locale === "pt" ? "Ocultar" : "Hide";
 
   return (
     <div className="overflow-hidden rounded-md border border-border bg-[#1a1b1f] text-[#eceef0] shadow-sm">
@@ -73,11 +76,22 @@ export function HeroQuickstartTabs({ locale }: { locale: Locale }) {
           </button>
         </div>
 
-        <CopyButton
-          value={activeValue}
-          copyLabel={copyDict.copy}
-          copiedLabel={copyDict.copied}
-        />
+        <div className="flex items-center gap-2">
+          {tab === "agent" && promptExpanded && (
+            <button
+              type="button"
+              onClick={() => setPromptExpanded(false)}
+              className="rounded-[5px] border border-white/12 bg-white/5 px-2.5 py-1 text-[11.5px] font-medium text-[#d3d2ce] transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+            >
+              {hidePromptLabel}
+            </button>
+          )}
+          <CopyButton
+            value={activeValue}
+            copyLabel={copyDict.copy}
+            copiedLabel={copyDict.copied}
+          />
+        </div>
       </div>
 
       {tab === "registry" ? (
@@ -85,9 +99,28 @@ export function HeroQuickstartTabs({ locale }: { locale: Locale }) {
           <code>{REGISTRY_SNIPPET}</code>
         </pre>
       ) : (
-        <pre className="no-scrollbar overflow-x-auto whitespace-pre-wrap px-4 py-3.5 font-mono text-[12.5px] leading-[1.65] text-[#eceef0]">
-          <code>{agentPrompt}</code>
-        </pre>
+        <div className="relative">
+          <pre
+            className={cn(
+              "no-scrollbar overflow-x-auto whitespace-pre-wrap px-4 py-3.5 font-mono text-[12.5px] leading-[1.65] text-[#eceef0]",
+              !promptExpanded && "max-h-[96px] overflow-y-hidden select-none",
+            )}
+          >
+            <code>{agentPrompt}</code>
+          </pre>
+
+          {!promptExpanded && (
+            <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-[#1a1b1f] via-[#1a1b1f]/80 to-[#1a1b1f]/35">
+              <button
+                type="button"
+                onClick={() => setPromptExpanded(true)}
+                className="rounded-full border border-white/15 bg-[#26251e] px-4 py-1.5 text-[12.5px] font-medium text-white shadow-sm transition-colors hover:bg-[#313029] cursor-pointer"
+              >
+                {viewPromptLabel}
+              </button>
+            </div>
+          )}
+        </div>
       )}
     </div>
   );
