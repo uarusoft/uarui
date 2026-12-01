@@ -1,0 +1,59 @@
+# UarUI
+
+> Open-source React 19 + Tailwind CSS v4 + Base UI component library and official shadcn/ui registry (`@uarui`) maintained by Uarusoft. Features a flagship production-grade operational Data Table and tactile Base UI primitives.
+
+- Homepage: https://ui.uarusoft.com.br
+- Portuguese (BR): https://ui.uarusoft.com.br/pt/
+- Repository: https://github.com/uarusoft/uarui
+- Registry Namespace: `@uarui`
+- Registry Base URL: `https://ui.uarusoft.com.br/r/{name}.json`
+- Full LLM Docs: https://ui.uarusoft.com.br/llms-full.txt
+
+## Quick Setup (`components.json`)
+
+Add the `@uarui` registry to `components.json`:
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "registries": {
+    "@uarui": "https://ui.uarusoft.com.br/r/{name}.json"
+  }
+}
+```
+
+Then install any item with the shadcn CLI:
+
+```bash
+pnpm dlx shadcn@latest add @uarui/data-table
+pnpm dlx shadcn@latest add @uarui/theme
+pnpm dlx shadcn@latest add @uarui/button
+```
+
+## Documentation
+
+- [Installation](https://ui.uarusoft.com.br/docs/): Configure `@uarui` in `components.json` and install theme tokens.
+- [Tokens & Theming](https://ui.uarusoft.com.br/docs/theming/): Warm paper palette (`#fafaf8`), high-contrast ink (`#26251e`), cobalt actions (`#2456d6`), radii, and motion curves.
+
+## Flagship Component
+
+- [Data Table (`@uarui/data-table`)](https://ui.uarusoft.com.br/docs/components/data-table/): Full-featured operational Data Table with PowerSearch, typed column filters, multi-sort, column pinning/resizing/reordering/grouping, row selection & bulk actions, drag-and-drop row reordering (`@dnd-kit`), expandable tree rows, native `rowSpan` merging, CSV/JSON export, persistence, custom `loadingIndicator`, client & server modes (`queryToParams` / `paramsToQuery` / `runQuery`), and built-in i18n (`en`, `pt-BR`, `ko`). Registry JSON: https://ui.uarusoft.com.br/r/data-table.json
+
+## Base UI Primitives
+
+- [Theme (`@uarui/theme`)](https://ui.uarusoft.com.br/docs/theming/): Design tokens for Tailwind CSS v4. JSON: https://ui.uarusoft.com.br/r/theme.json
+- [Button (`@uarui/button`)](https://ui.uarusoft.com.br/docs/components/button/): Base UI Button with variants and animated `ButtonArrow`. JSON: https://ui.uarusoft.com.br/r/button.json
+- [Badge (`@uarui/badge`)](https://ui.uarusoft.com.br/docs/components/badge/): Polymorphic Base UI `useRender` pill badge. JSON: https://ui.uarusoft.com.br/r/badge.json
+- [Card (`@uarui/card`)](https://ui.uarusoft.com.br/docs/components/card/): Composable editorial card container. JSON: https://ui.uarusoft.com.br/r/card.json
+- [Checkbox (`@uarui/checkbox`)](https://ui.uarusoft.com.br/docs/components/checkbox/): Tactile Base UI Checkbox with interruptible micro-animation. JSON: https://ui.uarusoft.com.br/r/checkbox.json
+- [Collapsible (`@uarui/collapsible`)](https://ui.uarusoft.com.br/docs/components/collapsible/): Base UI Collapsible section. JSON: https://ui.uarusoft.com.br/r/collapsible.json
+- [Dropdown Menu (`@uarui/dropdown-menu`)](https://ui.uarusoft.com.br/docs/components/dropdown-menu/): Base UI Menu with checkbox, radio, and submenu items. JSON: https://ui.uarusoft.com.br/r/dropdown-menu.json
+- [Input (`@uarui/input`)](https://ui.uarusoft.com.br/docs/components/input/): 44px recessed paper text input. JSON: https://ui.uarusoft.com.br/r/input.json
+- [Input Group (`@uarui/input-group`)](https://ui.uarusoft.com.br/docs/components/input-group/): Composable input with inline icon addons and action buttons. JSON: https://ui.uarusoft.com.br/r/input-group.json
+- [Label (`@uarui/label`)](https://ui.uarusoft.com.br/docs/components/label/): Native accessible form label. JSON: https://ui.uarusoft.com.br/r/label.json
+- [Navigation Menu (`@uarui/navigation-menu`)](https://ui.uarusoft.com.br/docs/components/navigation-menu/): Base UI Navigation Menu with hover underline and smooth popups. JSON: https://ui.uarusoft.com.br/r/navigation-menu.json
+- [PopConfirm (`@uarui/pop-confirm`)](https://ui.uarusoft.com.br/docs/components/pop-confirm/): Inline confirmation popover for destructive actions. JSON: https://ui.uarusoft.com.br/r/pop-confirm.json
+- [Popover (`@uarui/popover`)](https://ui.uarusoft.com.br/docs/components/popover/): Base UI floating popover. JSON: https://ui.uarusoft.com.br/r/popover.json
+- [Select (`@uarui/select`)](https://ui.uarusoft.com.br/docs/components/select/): Base UI dropdown select. JSON: https://ui.uarusoft.com.br/r/select.json
+- [Sheet (`@uarui/sheet`)](https://ui.uarusoft.com.br/docs/components/sheet/): Base UI Dialog slide-over drawer (`left`, `right`, `top`, `bottom`). JSON: https://ui.uarusoft.com.br/r/sheet.json
+- [Textarea (`@uarui/textarea`)](https://ui.uarusoft.com.br/docs/components/textarea/): Multi-line recessed paper textarea. JSON: https://ui.uarusoft.com.br/r/textarea.json

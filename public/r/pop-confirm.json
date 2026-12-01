@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pop-confirm",
+  "title": "PopConfirm",
+  "description": "Inline confirmation popover built on UarUI Popover and Button.",
+  "registryDependencies": [
+    "@uarui/button",
+    "@uarui/popover"
+  ],
+  "files": [
+    {
+      "path": "registry/uarui/ui/pop-confirm.tsx",
+      "content": "\"use client\";\n\nimport { useState, type ReactElement } from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@/components/ui/popover\";\n\nexport type PopConfirmProps = {\n  trigger: ReactElement;\n  title: string;\n  description?: string;\n  confirmLabel?: string;\n  cancelLabel?: string;\n  onConfirm: () => void;\n  align?: \"start\" | \"center\" | \"end\";\n};\n\nexport function PopConfirm({\n  trigger,\n  title,\n  description,\n  confirmLabel = \"Confirm\",\n  cancelLabel = \"Cancel\",\n  onConfirm,\n  align = \"end\",\n}: PopConfirmProps) {\n  const [open, setOpen] = useState(false);\n\n  const confirm = () => {\n    onConfirm();\n    setOpen(false);\n  };\n\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger render={trigger} />\n      <PopoverContent align={align} className=\"w-64 p-3\">\n        <PopoverHeader>\n          <PopoverTitle>{title}</PopoverTitle>\n          {description && (\n            <PopoverDescription>{description}</PopoverDescription>\n          )}\n        </PopoverHeader>\n        <div className=\"flex justify-end gap-2 pt-1\">\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            size=\"xs\"\n            onClick={() => setOpen(false)}\n          >\n            {cancelLabel}\n          </Button>\n          <Button\n            type=\"button\"\n            variant=\"destructive\"\n            size=\"xs\"\n            onClick={confirm}\n          >\n            {confirmLabel}\n          </Button>\n        </div>\n      </PopoverContent>\n    </Popover>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

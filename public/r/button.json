@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Tactile 44px button built on Base UI with UarUI cobalt primary, outline, secondary, link variants and an animated ButtonArrow.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/uarui/ui/button.tsx",
+      "content": "\"use client\";\n\nimport { Button as ButtonPrimitive } from \"@base-ui/react/button\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst buttonVariants = cva(\n  \"group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-btn border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-[background-color,color,border-color,text-decoration-color,transform] duration-[180ms] ease-uaru outline-none select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-px active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        default:\n          \"bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--p-action)_86%,var(--p-ink))]\",\n        outline:\n          \"border-border-strong bg-transparent text-foreground hover:bg-[color-mix(in_oklab,var(--p-bg)_94%,var(--p-ink))] hover:border-[color-mix(in_oklab,var(--p-ink)_35%,transparent)]\",\n        secondary:\n          \"border-border-strong bg-background text-foreground hover:bg-[color-mix(in_oklab,var(--p-bg)_94%,var(--p-ink))] hover:border-[color-mix(in_oklab,var(--p-ink)_35%,transparent)]\",\n        ghost: \"bg-transparent text-foreground hover:bg-accent\",\n        destructive:\n          \"bg-destructive text-destructive-foreground hover:bg-destructive/90\",\n        link: \"rounded-none bg-transparent px-2 text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-current\",\n      },\n      size: {\n        default: \"h-[44px] px-6 text-[15px] leading-none\",\n        xs: \"h-7 px-2.5 text-[12.5px] leading-none\",\n        sm: \"h-[36px] px-4 text-[14px] leading-none\",\n        lg: \"h-[48px] px-6 text-[16px] leading-none\",\n        icon: \"size-[44px] p-0\",\n        \"icon-sm\": \"size-[36px] p-0\",\n        \"icon-xs\": \"size-7 p-0\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  },\n);\n\nfunction ButtonArrow({ className }: { className?: string }) {\n  return (\n    <svg\n      viewBox=\"0 0 12 12\"\n      aria-hidden=\"true\"\n      className={cn(\n        \"size-3 -mr-0.5 shrink-0 transition-transform duration-[180ms] ease-uaru group-hover/button:translate-x-[3px]\",\n        className,\n      )}\n    >\n      <path\n        d=\"M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth=\"1.5\"\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n      />\n    </svg>\n  );\n}\n\nfunction Button({\n  className,\n  variant = \"default\",\n  size = \"default\",\n  ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {\n  return (\n    <ButtonPrimitive\n      data-slot=\"button\"\n      data-variant={variant}\n      data-size={size}\n      className={cn(buttonVariants({ variant, size, className }))}\n      {...props}\n    />\n  );\n}\n\nexport { Button, ButtonArrow, buttonVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

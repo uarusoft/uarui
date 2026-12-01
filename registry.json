@@ -1,0 +1,313 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "uarui",
+  "homepage": "https://ui.uarusoft.com.br",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "UarUI Theme & Tokens",
+      "description": "Warm stone paper (#dfdedb), ink (#26251e), cobalt (#2456d6), sky (#c6d3df), and inverse dark tokens for Tailwind CSS v4.",
+      "files": [
+        {
+          "path": "registry/uarui/styles/tokens.css",
+          "type": "registry:file",
+          "target": "~/src/app/tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Tactile 44px button built on Base UI with UarUI cobalt primary, outline, secondary, link variants and an animated ButtonArrow.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Compact pill badge built on Base UI useRender with default, secondary paper surface, outline, and destructive variants.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Editorial 20px-radius card container with crisp hairline border and composable Header, Title, Description, Content, and Footer.",
+      "files": [
+        {
+          "path": "registry/uarui/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Accessible navigation menu built on Base UI with left-to-right 2px hover underline, rotating chevron, and smooth popup transitions.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Accessible slide-over drawer built on Base UI Dialog for mobile navigation and contextual side panels.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["@uarui/button"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Accessible expandable section built on Base UI Collapsible.",
+      "dependencies": ["@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "44px recessed paper input field with crisp border and cobalt focus ring.",
+      "files": [
+        {
+          "path": "registry/uarui/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line recessed paper textarea matching UarUI form controls.",
+      "files": [
+        {
+          "path": "registry/uarui/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Accessible native form field label.",
+      "files": [
+        {
+          "path": "registry/uarui/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Accessible checkbox built on Base UI Checkbox.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Accessible floating popover built on Base UI Popover.",
+      "dependencies": ["@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Accessible select dropdown built on Base UI Select.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Accessible context and action menu built on Base UI Menu.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Composable input wrapper with inline addons and action buttons.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@uarui/button", "@uarui/input"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pop-confirm",
+      "type": "registry:ui",
+      "title": "PopConfirm",
+      "description": "Inline confirmation popover built on UarUI Popover and Button.",
+      "registryDependencies": ["@uarui/button", "@uarui/popover"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/pop-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "Full-featured operational Data Table with PowerSearch, typed column filters, multi-sort, column pinning/resizing/reordering/grouping, row selection & bulk actions, drag-and-drop row reordering, expandable tree rows, CSV/JSON export, persistence, client & server modes, and built-in i18n.",
+      "dependencies": [
+        "@base-ui/react",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@uarui/button",
+        "@uarui/input",
+        "@uarui/checkbox",
+        "@uarui/dropdown-menu",
+        "@uarui/popover",
+        "@uarui/select",
+        "@uarui/input-group",
+        "@uarui/pop-confirm"
+      ],
+      "files": [
+        {
+          "path": "registry/uarui/lib/data-table/types.ts",
+          "type": "registry:lib",
+          "target": "lib/data-table/types.ts"
+        },
+        {
+          "path": "registry/uarui/lib/data-table/locales.ts",
+          "type": "registry:lib",
+          "target": "lib/data-table/locales.ts"
+        },
+        {
+          "path": "registry/uarui/lib/data-table/query.ts",
+          "type": "registry:lib",
+          "target": "lib/data-table/query.ts"
+        },
+        {
+          "path": "registry/uarui/data-table/data-table.css",
+          "type": "registry:component",
+          "target": "components/data-table/data-table.css"
+        },
+        {
+          "path": "registry/uarui/data-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/data-table/data-table.tsx"
+        },
+        {
+          "path": "registry/uarui/data-table/bulk-bar.tsx",
+          "type": "registry:component",
+          "target": "components/data-table/bulk-bar.tsx"
+        },
+        {
+          "path": "registry/uarui/data-table/column-filter.tsx",
+          "type": "registry:component",
+          "target": "components/data-table/column-filter.tsx"
+        },
+        {
+          "path": "registry/uarui/data-table/export-utils.ts",
+          "type": "registry:component",
+          "target": "components/data-table/export-utils.ts"
+        },
+        {
+          "path": "registry/uarui/data-table/filter-utils.ts",
+          "type": "registry:component",
+          "target": "components/data-table/filter-utils.ts"
+        },
+        {
+          "path": "registry/uarui/data-table/header-cell.tsx",
+          "type": "registry:component",
+          "target": "components/data-table/header-cell.tsx"
+        },
+        {
+          "path": "registry/uarui/data-table/locale.tsx",
+          "type": "registry:component",
+          "target": "components/data-table/locale.tsx"
+        },
+        {
+          "path": "registry/uarui/data-table/pagination.tsx",
+          "type": "registry:component",
+          "target": "components/data-table/pagination.tsx"
+        },
+        {
+          "path": "registry/uarui/data-table/persistence.tsx",
+          "type": "registry:component",
+          "target": "components/data-table/persistence.tsx"
+        },
+        {
+          "path": "registry/uarui/data-table/power-search.tsx",
+          "type": "registry:component",
+          "target": "components/data-table/power-search.tsx"
+        },
+        {
+          "path": "registry/uarui/data-table/toolbar-controls.tsx",
+          "type": "registry:component",
+          "target": "components/data-table/toolbar-controls.tsx"
+        }
+      ]
+    }
+  ]
+}

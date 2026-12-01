@@ -1,0 +1,143 @@
+# UarUI — Full Reference for AI Agents
+
+UarUI (`@uarui`) is an open-source React 19 + Tailwind CSS v4 + Base UI (`@base-ui/react`) component library distributed as a shadcn/ui registry.
+All interactive primitives use **Base UI** (`render` prop pattern, NOT Radix `asChild`).
+
+## Registry Configuration
+
+Add to `components.json`:
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "registries": {
+    "@uarui": "https://ui.uarusoft.com.br/r/{name}.json"
+  }
+}
+```
+
+Install any item via shadcn CLI:
+
+```bash
+pnpm dlx shadcn@latest add @uarui/data-table
+```
+
+Direct JSON endpoints (CORS enabled):
+- `https://ui.uarusoft.com.br/r/data-table.json`
+- `https://ui.uarusoft.com.br/r/theme.json`
+- `https://ui.uarusoft.com.br/r/button.json`
+- `https://ui.uarusoft.com.br/r/badge.json`
+- `https://ui.uarusoft.com.br/r/card.json`
+- `https://ui.uarusoft.com.br/r/checkbox.json`
+- `https://ui.uarusoft.com.br/r/collapsible.json`
+- `https://ui.uarusoft.com.br/r/dropdown-menu.json`
+- `https://ui.uarusoft.com.br/r/input.json`
+- `https://ui.uarusoft.com.br/r/input-group.json`
+- `https://ui.uarusoft.com.br/r/label.json`
+- `https://ui.uarusoft.com.br/r/navigation-menu.json`
+- `https://ui.uarusoft.com.br/r/pop-confirm.json`
+- `https://ui.uarusoft.com.br/r/popover.json`
+- `https://ui.uarusoft.com.br/r/select.json`
+- `https://ui.uarusoft.com.br/r/sheet.json`
+- `https://ui.uarusoft.com.br/r/textarea.json`
+
+---
+
+## Flagship Component: `@uarui/data-table`
+
+Install: `pnpm dlx shadcn@latest add @uarui/data-table`
+
+### Key Capabilities
+- **Client & Server Mode**: `mode="client"` (default, runs `runQuery()` in memory) or `mode="server"` with `totalRows`, `loading`, `onQueryChange`, `queryToParams()`, and `paramsToQuery()` for URL/API parity.
+- **PowerSearch**: Free-text + structured column tokens (`status:approved qty>200 owner:"Ana Lima"`) with live column/option autocomplete and removable filter chips.
+- **Typed Column Filters**: `text`, `number` (including `between`), `select` (multi-select with color swatches), `date` (`day` or `month`, including `between`), and `boolean`.
+- **Column Controls**: Multi-column sorting (Shift+click), pinning (`left`/`right` with scroll shadows), drag-to-resize (`minWidth`/`maxWidth`), reordering, visibility menu, 1-level grouped headers (`children`), horizontal jump-to-column with `.data-table-column-highlight`.
+- **Rows**: Row selection + Bulk Actions Bar with `PopConfirm`, drag-and-drop row reordering (`rowReordering={{ onReorder }}` via `@dnd-kit`), expandable tree rows (`getRowChildren`), native `rowSpan` equal-value merging (`mergeEqualRows`), density (`compact` / `default` / `comfortable`), CSV & JSON export, `localStorage` persistence (`persistenceKey`), custom `loadingIndicator`, and built-in i18n (`en`, `pt-BR`, `ko`).
+
+### Minimal Usage
+
+```tsx
+import { DataTable } from "@/components/data-table/data-table";
+import type { DataTableColumnDefinition } from "@/lib/data-table/types";
+
+const columns: DataTableColumnDefinition<Order>[] = [
+  { id: "code", header: "Order", pin: "left", width: 148, sortable: true },
+  { id: "customer", header: "Customer", grow: true, sortable: true },
+  { id: "status", header: "Status", kind: "select", options: STATUS_OPTIONS },
+  { id: "qty", header: "Qty", kind: "number", align: "right", sortable: true },
+];
+
+export function OrdersTable({ rows }: { rows: Order[] }) {
+  return (
+    <DataTable
+      columns={columns}
+      data={rows}
+      getRowId={(row) => row.id}
+      caption="Orders"
+      selectable
+      bulkActions={bulkActions}
+      rowActions={rowActions}
+    />
+  );
+}
+```
+
+### Server Mode Usage
+
+```tsx
+import { DataTable } from "@/components/data-table/data-table";
+import { queryToParams, paramsToQuery, runQuery } from "@/lib/data-table/query";
+import { DEFAULT_QUERY, type DataTableQuery } from "@/lib/data-table/types";
+
+// Client:
+const [query, setQuery] = useState<DataTableQuery>(DEFAULT_QUERY);
+const url = `/api/orders?${queryToParams(query).toString()}`;
+
+<DataTable
+  mode="server"
+  columns={columns}
+  data={pageRows}
+  totalRows={total}
+  loading={isLoading}
+  query={query}
+  onQueryChange={setQuery}
+  getRowId={(r) => r.id}
+  caption="Orders"
+/>
+
+// Server route:
+const serverQuery = paramsToQuery(new URL(request.url).searchParams);
+const { pageRows, total } = runQuery(allRows, columnSchemas, serverQuery);
+```
+
+### Custom Loader Usage
+
+```tsx
+<DataTable
+  columns={columns}
+  data={rows}
+  getRowId={(r) => r.id}
+  caption="Orders"
+  loading={isFetching}
+  loadingIndicator={<span>Syncing orders…</span>}
+/>
+```
+
+---
+
+## Base UI Composition Convention
+
+All UarUI primitives use Base UI's `render` prop instead of Radix's `asChild`:
+
+```tsx
+// Button as Next.js Link:
+<Button render={<Link href="/docs" />} nativeButton={false} variant="outline">
+  Open documentation
+</Button>
+
+// SheetTrigger with Button:
+<SheetTrigger render={<Button variant="outline" />}>Open Sheet</SheetTrigger>
+
+// Badge as Link:
+<Badge variant="secondary" render={<Link href="/changelog" />}>Release notes</Badge>
+```
