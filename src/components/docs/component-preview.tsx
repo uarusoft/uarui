@@ -66,6 +66,7 @@ import {
   SheetTrigger,
 } from "@registry/uarui/ui/sheet";
 import { Textarea } from "@registry/uarui/ui/textarea";
+import { TimePicker } from "@registry/uarui/ui/time-picker";
 import { CopyButton } from "@/components/docs/copy-button";
 import {
   DataTableCustomLoaderDemo,
@@ -79,6 +80,38 @@ import {
 import { DICTIONARIES, type Locale } from "@/i18n/dictionaries";
 import type { DemoId } from "@/lib/registry-catalog";
 import { cn } from "@/lib/utils";
+
+function TimePickerHeroDemo() {
+  const [value, setValue] = useState("08:30");
+  return (
+    <div className="w-48">
+      <TimePicker value={value} onChange={setValue} />
+    </div>
+  );
+}
+
+function TimePicker12hDemo() {
+  const [value, setValue] = useState("14:45");
+  return (
+    <div className="w-52">
+      <TimePicker value={value} onChange={setValue} format="12h" clearable />
+    </div>
+  );
+}
+
+function TimePickerSecondsDemo() {
+  const [value, setValue] = useState("17:30:00");
+  return (
+    <div className="w-52">
+      <TimePicker
+        value={value}
+        onChange={setValue}
+        allowSeconds
+        includeSeconds
+      />
+    </div>
+  );
+}
 
 function LiveDemo({ demoId, locale }: { demoId: DemoId; locale: Locale }) {
   const [collapsibleOpen, setCollapsibleOpen] = useState(true);
@@ -504,6 +537,14 @@ function LiveDemo({ demoId, locale }: { demoId: DemoId; locale: Locale }) {
           onConfirm={() => {}}
         />
       );
+
+    /* Time Picker demos */
+    case "time-picker-hero":
+      return <TimePickerHeroDemo />;
+    case "time-picker-12h":
+      return <TimePicker12hDemo />;
+    case "time-picker-seconds":
+      return <TimePickerSecondsDemo />;
   }
 }
 

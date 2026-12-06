@@ -14,7 +14,8 @@ export type ComponentSlug =
   | "popover"
   | "select"
   | "sheet"
-  | "textarea";
+  | "textarea"
+  | "time-picker";
 
 export type DemoId =
   | "data-table-hero"
@@ -54,7 +55,10 @@ export type DemoId =
   | "sheet-hero"
   | "sheet-sides"
   | "textarea-hero"
-  | "textarea-with-label";
+  | "textarea-with-label"
+  | "time-picker-hero"
+  | "time-picker-12h"
+  | "time-picker-seconds";
 
 export interface ComponentExample {
   id: string;
@@ -1210,6 +1214,68 @@ export function PopConfirmDemo() {
   onConfirm={handleDelete}
 />`,
     examples: [],
+  },
+  {
+    slug: "time-picker",
+    name: "Time Picker",
+    description: {
+      en: "Hybrid interactive time picker combining direct segment keyboard entry on desktop with scroll-snap columns inside a Popover (desktop) or Bottom Sheet (mobile), 24h/12h format, and optional seconds.",
+      pt: "Seletor de horário híbrido que combina digitação direta por segmento no desktop com colunas roláveis (scroll-snap) em Popover (desktop) ou Bottom Sheet (mobile), formatos 24h/12h e segundos opcionais.",
+    },
+    dependencies: ["lucide-react"],
+    heroDemoId: "time-picker-hero",
+    heroCode: `import { useState } from "react"
+import { TimePicker } from "@/components/ui/time-picker"
+
+export function TimePickerDemo() {
+  const [time, setTime] = useState("08:30")
+
+  return (
+    <div className="w-48">
+      <TimePicker value={time} onChange={setTime} />
+    </div>
+  )
+}`,
+    usageImports: `import { TimePicker } from "@/components/ui/time-picker"`,
+    usageJsx: `<TimePicker value={time} onChange={setTime} />`,
+    examples: [
+      {
+        id: "12h",
+        title: {
+          en: "12-hour AM/PM format",
+          pt: "Formato 12 horas (AM/PM)",
+        },
+        description: {
+          en: "Displays an inline AM/PM toggle and 1–12 hour drum column while keeping emitted values in canonical 24-hour format.",
+          pt: "Exibe alternância AM/PM e coluna de 1–12h mantendo o valor emitido sempre no padrão canônico 24h.",
+        },
+        demoId: "time-picker-12h",
+        code: `<TimePicker
+  value={time}
+  onChange={setTime}
+  format="12h"
+  clearable
+/>`,
+      },
+      {
+        id: "seconds",
+        title: {
+          en: "Optional seconds",
+          pt: "Segundos opcionais",
+        },
+        description: {
+          en: "Expand seconds inside the picker with allowSeconds, or lock output to HH:MM:SS with includeSeconds.",
+          pt: "Permite expandir a coluna e o segmento de segundos com allowSeconds, emitindo HH:MM:SS via includeSeconds.",
+        },
+        demoId: "time-picker-seconds",
+        code: `<TimePicker
+  value={time}
+  onChange={setTime}
+  allowSeconds
+  includeSeconds
+/>`,
+      },
+    ],
   },
 ];
 

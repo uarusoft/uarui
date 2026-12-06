@@ -13,14 +13,14 @@ const REGISTRY_SNIPPET = `{
 }`;
 
 const AGENT_PROMPTS: Record<Locale, string> = {
-  en: `Read https://ui.uarusoft.com.br/llms.txt to discover the UarUI registry.
+  en: `Read https://ui.uarusoft.com.br/llms.txt and https://ui.uarusoft.com.br/DESIGN.md to discover the UarUI registry and design system.
 1. Add "@uarui": "https://ui.uarusoft.com.br/r/{name}.json" under "registries" in my components.json.
 2. Install components using the shadcn CLI, e.g.: pnpm dlx shadcn@latest add @uarui/data-table
-3. Remember UarUI primitives are built on @base-ui/react (use the render prop instead of asChild).`,
-  pt: `Leia https://ui.uarusoft.com.br/llms.txt para conhecer o registry do UarUI.
+3. Follow UarUI's DESIGN.md tokens and @base-ui/react conventions (use the render prop instead of asChild).`,
+  pt: `Leia https://ui.uarusoft.com.br/llms.txt e https://ui.uarusoft.com.br/DESIGN.md para conhecer o registry e o design system do UarUI.
 1. Adicione "@uarui": "https://ui.uarusoft.com.br/r/{name}.json" dentro de "registries" no meu components.json.
 2. Instale os componentes pelo CLI do shadcn, ex.: pnpm dlx shadcn@latest add @uarui/data-table
-3. Lembre-se que os primitivos do UarUI usam @base-ui/react (prop render no lugar de asChild).`,
+3. Siga os tokens do DESIGN.md e as convenções de @base-ui/react (prop render no lugar de asChild).`,
 };
 
 export function HeroQuickstartTabs({ locale }: { locale: Locale }) {

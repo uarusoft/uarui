@@ -2,6 +2,7 @@
 
 UarUI (`@uarui`) is an open-source React 19 + Tailwind CSS v4 + Base UI (`@base-ui/react`) component library distributed as a shadcn/ui registry.
 All interactive primitives use **Base UI** (`render` prop pattern, NOT Radix `asChild`).
+For complete visual tokens, shapes, motion curves, and design guardrails, read https://ui.uarusoft.com.br/DESIGN.md.
 
 ## Registry Configuration
 

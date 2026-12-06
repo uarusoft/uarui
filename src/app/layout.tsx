@@ -86,6 +86,12 @@ export default function RootLayout({
           href="/llms.txt"
           title="LLMs.txt — UarUI Registry Index for AI Agents"
         />
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href="/DESIGN.md"
+          title="DESIGN.md — UarUI Design System Specification"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

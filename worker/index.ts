@@ -41,11 +41,12 @@ const worker: ExportedHandler<Env> = {
     const headers = new Headers(response.headers);
     applyBaseSecurityHeaders(headers);
 
-    // Allow shadcn CLI, AI agents, and third-party tooling to fetch static registry JSON and llms.txt files.
+    // Allow shadcn CLI, AI agents, and third-party tooling to fetch static registry JSON, llms.txt, and DESIGN.md files.
     if (
       (url.pathname.startsWith("/r/") && url.pathname.endsWith(".json")) ||
       url.pathname === "/llms.txt" ||
-      url.pathname === "/llms-full.txt"
+      url.pathname === "/llms-full.txt" ||
+      url.pathname === "/DESIGN.md"
     ) {
       headers.set("Access-Control-Allow-Origin", "*");
       headers.set("Cache-Control", "public, max-age=300");

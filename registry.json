@@ -210,6 +210,20 @@
       ]
     },
     {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "Hybrid scroll-snap time picker with desktop segment keyboard entry, 24h/12h format, optional seconds, and responsive Popover (desktop) / Bottom Sheet (mobile).",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@uarui/button", "@uarui/popover", "@uarui/sheet"],
+      "files": [
+        {
+          "path": "registry/uarui/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:component",
       "title": "Data Table",

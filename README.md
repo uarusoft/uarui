@@ -4,6 +4,7 @@ Thoughtfully designed React components built with **Tailwind CSS v4** and **Base
 
 - **Docs (English):** https://ui.uarusoft.com.br
 - **Docs (Português):** https://ui.uarusoft.com.br/pt/
+- **Design System Spec:** https://ui.uarusoft.com.br/DESIGN.md ([`DESIGN.md`](./DESIGN.md))
 - **LLMs Index:** https://ui.uarusoft.com.br/llms.txt
 - **Registry Namespace:** `@uarui`
 

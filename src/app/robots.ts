@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
           "Google-Extended",
           "Applebot-Extended",
         ],
-        allow: ["/", "/r/", "/llms.txt", "/llms-full.txt"],
+        allow: ["/", "/r/", "/llms.txt", "/llms-full.txt", "/DESIGN.md"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

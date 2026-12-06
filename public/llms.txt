@@ -8,6 +8,7 @@
 - Registry Namespace: `@uarui`
 - Registry Base URL: `https://ui.uarusoft.com.br/r/{name}.json`
 - Full LLM Docs: https://ui.uarusoft.com.br/llms-full.txt
+- Design System Spec (`DESIGN.md`): https://ui.uarusoft.com.br/DESIGN.md
 
 ## Quick Setup (`components.json`)
 

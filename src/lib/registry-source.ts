@@ -13,6 +13,7 @@ import popoverSource from "@registry/uarui/ui/popover.tsx?raw";
 import selectSource from "@registry/uarui/ui/select.tsx?raw";
 import sheetSource from "@registry/uarui/ui/sheet.tsx?raw";
 import textareaSource from "@registry/uarui/ui/textarea.tsx?raw";
+import timePickerSource from "@registry/uarui/ui/time-picker.tsx?raw";
 
 import dtBulkBarSource from "@registry/uarui/data-table/bulk-bar.tsx?raw";
 import dtColumnFilterSource from "@registry/uarui/data-table/column-filter.tsx?raw";
@@ -78,4 +79,7 @@ export const REGISTRY_FILES: Record<ComponentSlug, SourceFileEntry[]> = {
   select: [{ path: "components/ui/select.tsx", code: selectSource }],
   sheet: [{ path: "components/ui/sheet.tsx", code: sheetSource }],
   textarea: [{ path: "components/ui/textarea.tsx", code: textareaSource }],
+  "time-picker": [
+    { path: "components/ui/time-picker.tsx", code: timePickerSource },
+  ],
 };

@@ -45,6 +45,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             {dict.footer.components}
           </Link>
           <a
+            href="/DESIGN.md"
+            className="transition-colors hover:text-foreground"
+          >
+            DESIGN.md
+          </a>
+          <a
             href="/llms.txt"
             className="transition-colors hover:text-foreground"
           >
