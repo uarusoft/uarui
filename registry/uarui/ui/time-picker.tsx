@@ -436,7 +436,7 @@ function TimePickerPanel({
                     })
                   }
                   className={cn(
-                    "rounded-[3px] px-2 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer",
+                    "rounded-[6px] px-2 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer",
                     period === p
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground",
@@ -1129,7 +1129,7 @@ function TimePicker({
                   type="button"
                   disabled={disabled}
                   aria-label={labels.openPicker}
-                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-surface hover:text-foreground cursor-pointer"
+                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-[6px] text-muted-foreground transition-colors hover:bg-surface hover:text-foreground cursor-pointer"
                 />
               }
             >

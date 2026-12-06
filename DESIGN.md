@@ -352,7 +352,7 @@ Corner radii follow **concentric geometry** so nested elements never clash visua
 
 ## Components
 
-All 17 registry items live under `@uarui/*` (`registry.json`) and are built on **`@base-ui/react`** + **Tailwind CSS v4** + **CVA**.
+All 18 registry items live under `@uarui/*` (`registry.json`) and are built on **`@base-ui/react`** + **Tailwind CSS v4** + **CVA**.
 
 ### Composition Rule (Base UI `render` prop)
 
@@ -398,6 +398,8 @@ A 15-file modular operational Data Table (`components/data-table/*` + `lib/data-
 - **`@uarui/popover` & `@uarui/pop-confirm`**: Trigger-anchored floating popover and lightweight destructive confirmation popover.
 - **`@uarui/select`**: Base UI Select dropdown (`h-8` default, `h-7` small).
 - **`@uarui/sheet`**: Base UI Dialog slide-over drawer (`left`, `right`, `top`, `bottom`).
+- **`@uarui/textarea`**: Multi-line recessed paper textarea.
+- **`@uarui/time-picker`**: Hybrid scroll-snap drum time picker with desktop keyboard segment entry (`spinbutton`), `24h`/`12h` formats, optional seconds, timezone-aware `Now`, and responsive `Popover` (desktop) / bottom `Sheet` (mobile).
 
 ### Motion & Accessibility
 

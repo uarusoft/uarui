@@ -58,3 +58,4 @@ pnpm dlx shadcn@latest add @uarui/button
 - [Select (`@uarui/select`)](https://ui.uarusoft.com.br/docs/components/select/): Base UI dropdown select. JSON: https://ui.uarusoft.com.br/r/select.json
 - [Sheet (`@uarui/sheet`)](https://ui.uarusoft.com.br/docs/components/sheet/): Base UI Dialog slide-over drawer (`left`, `right`, `top`, `bottom`). JSON: https://ui.uarusoft.com.br/r/sheet.json
 - [Textarea (`@uarui/textarea`)](https://ui.uarusoft.com.br/docs/components/textarea/): Multi-line recessed paper textarea. JSON: https://ui.uarusoft.com.br/r/textarea.json
+- [Time Picker (`@uarui/time-picker`)](https://ui.uarusoft.com.br/docs/components/time-picker/): Hybrid scroll-snap time picker with keyboard segment entry, 24h/12h format, optional seconds, and responsive Popover (desktop) / Bottom Sheet (mobile). JSON: https://ui.uarusoft.com.br/r/time-picker.json

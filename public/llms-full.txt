@@ -41,6 +41,7 @@ Direct JSON endpoints (CORS enabled):
 - `https://ui.uarusoft.com.br/r/select.json`
 - `https://ui.uarusoft.com.br/r/sheet.json`
 - `https://ui.uarusoft.com.br/r/textarea.json`
+- `https://ui.uarusoft.com.br/r/time-picker.json`
 
 ---
 

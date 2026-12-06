@@ -72,6 +72,7 @@ A production-grade operational Data Table built for real business workflows:
 | `select` | Base UI dropdown select | `shadcn@latest add @uarui/select` |
 | `sheet` | Base UI Dialog slide-over drawer | `shadcn@latest add @uarui/sheet` |
 | `textarea` | Multi-line recessed paper textarea | `shadcn@latest add @uarui/textarea` |
+| `time-picker` | Hybrid scroll-snap time picker (Popover + mobile Sheet) | `shadcn@latest add @uarui/time-picker` |
 
 ## Development
 
