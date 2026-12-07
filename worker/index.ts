@@ -1,4 +1,5 @@
 import vinextHandler from "vinext/server/fetch-handler";
+import { resolveRedirect } from "./redirects";
 
 const BASE_SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
   ["Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload"],
@@ -18,6 +19,18 @@ function applyBaseSecurityHeaders(headers: Headers): void {
 const worker: ExportedHandler<Env> = {
   async fetch(request, env, ctx): Promise<Response> {
     const url = new URL(request.url);
+
+    // Permanent redirects for removed documentation URLs (see
+    // ./redirects.ts). Checked before serving assets so old links and
+    // search results land on the page that replaced them.
+    const redirectTarget = resolveRedirect(url.pathname);
+    if (redirectTarget) {
+      const headers = new Headers({
+        Location: `${redirectTarget}${url.search}`,
+      });
+      applyBaseSecurityHeaders(headers);
+      return new Response(null, { status: 301, headers });
+    }
 
     if (
       request.headers.has("x-vinext-prerender-secret") ||
