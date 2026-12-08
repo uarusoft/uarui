@@ -63,6 +63,8 @@ export interface TimePickerProps {
   timeZone?: string;
   /** Shows a clear button inside the picker footer when a value is set. */
   clearable?: boolean;
+  status?: "default" | "error" | "warning" | "success";
+  "aria-invalid"?: React.AriaAttributes["aria-invalid"];
   id?: string;
   name?: string;
   disabled?: boolean;
@@ -560,6 +562,8 @@ function TimePicker({
   placeholder = "--:--",
   timeZone,
   clearable = false,
+  status = "default",
+  "aria-invalid": ariaInvalid,
   id,
   name,
   disabled = false,
@@ -567,6 +571,15 @@ function TimePicker({
   className,
   labels: customLabels,
 }: TimePickerProps) {
+  const resolvedAriaInvalid =
+    ariaInvalid ?? (status === "error" ? true : undefined);
+  const effectiveStatus =
+    status !== "default"
+      ? status
+      : resolvedAriaInvalid === true || resolvedAriaInvalid === "true"
+        ? "error"
+        : "default";
+  const dataStatus = effectiveStatus !== "default" ? effectiveStatus : undefined;
   const labels = React.useMemo(
     () => ({ ...DEFAULT_LABELS, ...customLabels }),
     [customLabels],
@@ -873,7 +886,7 @@ function TimePicker({
   const periodDisplay = parsed ? to12Hour(parsed.hours).period : "AM";
 
   const fieldFrameClass = cn(
-    "flex h-[44px] w-full min-w-0 items-center justify-between gap-1 rounded-sm border border-input bg-background px-2.5 text-foreground transition-colors duration-[180ms] ease-uaru hover:border-border-strong focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20",
+    "flex h-[44px] w-full min-w-0 items-center justify-between gap-1 rounded-sm border border-input bg-background px-2.5 text-foreground transition-colors duration-[180ms] ease-uaru hover:border-border-strong focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20 aria-invalid:border-destructive aria-invalid:hover:border-destructive aria-invalid:focus-within:border-destructive aria-invalid:focus-within:ring-2 aria-invalid:focus-within:ring-destructive/20 data-[status=error]:border-destructive data-[status=error]:hover:border-destructive data-[status=error]:focus-within:border-destructive data-[status=error]:focus-within:ring-2 data-[status=error]:focus-within:ring-destructive/20 data-[status=warning]:border-amber-500/80 data-[status=warning]:hover:border-amber-600 data-[status=warning]:focus-within:border-amber-600 data-[status=warning]:focus-within:ring-2 data-[status=warning]:focus-within:ring-amber-500/20 data-[status=success]:border-emerald-600/70 data-[status=success]:hover:border-emerald-700 data-[status=success]:focus-within:border-emerald-700 data-[status=success]:focus-within:ring-2 data-[status=success]:focus-within:ring-emerald-600/20",
     disabled && "cursor-not-allowed opacity-50 pointer-events-none",
     className,
   );
@@ -916,7 +929,12 @@ function TimePicker({
   if (isMobile) {
     return (
       <Sheet open={open} onOpenChange={handleOpenChange}>
-        <div data-slot="time-picker" className="w-full">
+        <div
+          data-slot="time-picker"
+          data-status={dataStatus}
+          aria-invalid={resolvedAriaInvalid}
+          className="w-full"
+        >
           {name ? (
             <input
               type="hidden"
@@ -931,7 +949,11 @@ function TimePicker({
                 id={id}
                 type="button"
                 disabled={disabled}
-                className={cn(fieldFrameClass, "text-left outline-none cursor-pointer")}
+                data-status={dataStatus}
+                className={cn(
+                  fieldFrameClass,
+                  "text-left outline-none cursor-pointer focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-[status=error]:focus-visible:border-destructive data-[status=error]:focus-visible:ring-destructive/20 data-[status=warning]:focus-visible:border-amber-600 data-[status=warning]:focus-visible:ring-amber-500/20 data-[status=success]:focus-visible:border-emerald-700 data-[status=success]:focus-visible:ring-emerald-600/20",
+                )}
               />
             }
           >
@@ -968,6 +990,8 @@ function TimePicker({
     <Popover open={open} onOpenChange={handleOpenChange}>
       <div
         data-slot="time-picker"
+        data-status={dataStatus}
+        aria-invalid={resolvedAriaInvalid}
         aria-disabled={disabled || undefined}
         className={fieldFrameClass}
       >
@@ -1009,6 +1033,7 @@ function TimePicker({
                 autoComplete="off"
                 disabled={disabled}
                 aria-label={labels.hours}
+                aria-invalid={resolvedAriaInvalid}
                 aria-valuemin={format === "12h" ? 1 : 0}
                 aria-valuemax={format === "12h" ? 12 : 23}
                 aria-valuenow={
@@ -1040,6 +1065,7 @@ function TimePicker({
                 autoComplete="off"
                 disabled={disabled}
                 aria-label={labels.minutes}
+                aria-invalid={resolvedAriaInvalid}
                 aria-valuemin={0}
                 aria-valuemax={59}
                 aria-valuenow={parsed ? parsed.minutes : undefined}
@@ -1067,6 +1093,7 @@ function TimePicker({
                     autoComplete="off"
                     disabled={disabled}
                     aria-label={labels.seconds}
+                    aria-invalid={resolvedAriaInvalid}
                     aria-valuemin={0}
                     aria-valuemax={59}
                     aria-valuenow={parsed ? parsed.seconds : undefined}

@@ -70,8 +70,9 @@ export function ColumnFilterEditor<T>({ schema, filter, labels, onApply }: Props
             }}
           >
             <SelectTrigger
+              size="xs"
               aria-labelledby={`${uid}-op`}
-              className="h-8 w-full bg-card px-2.5 text-[13px]"
+              className="bg-card"
             >
               <SelectValue>
                 {labels.ops[op as keyof typeof labels.ops]}

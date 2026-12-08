@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Albert_Sans, DM_Mono } from "next/font/google";
 import { HtmlLangSync } from "@/components/lang-sync";
 import { serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { Toaster } from "@registry/uarui/ui/sonner";
 import "./globals.css";
 
 const albertSans = Albert_Sans({
@@ -102,6 +103,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-background text-foreground antialiased">
         <HtmlLangSync />
         {children}
+        <Toaster />
       </body>
     </html>
   );

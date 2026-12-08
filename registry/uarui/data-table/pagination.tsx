@@ -53,7 +53,7 @@ export function Pagination({ page, pageCount, pageSize, total, pageSizeOptions, 
             value={String(pageSize)}
             onValueChange={(value) => value && onPageSizeChange(Number(value))}
           >
-            <SelectTrigger aria-labelledby={`${uid}-rows`} aria-label={labels.rowsPerPage} className="tabular-nums min-w-16 bg-card">
+            <SelectTrigger size="xs" aria-labelledby={`${uid}-rows`} aria-label={labels.rowsPerPage} className="w-fit min-w-16 bg-card tabular-nums">
               <SelectValue />
             </SelectTrigger>
             <SelectContent alignItemWithTrigger={false} align="end" className="min-w-20">

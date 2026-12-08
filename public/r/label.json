@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/uarui/ui/label.tsx",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Label({ className, ...props }: React.ComponentProps<\"label\">) {\n  return (\n    <label\n      data-slot=\"label\"\n      className={cn(\n        \"inline-flex items-center gap-2 text-[14px] leading-none font-medium text-foreground select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Label };\n",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface LabelProps extends React.ComponentProps<\"label\"> {\n  required?: boolean;\n}\n\nfunction Label({ className, required, children, ...props }: LabelProps) {\n  return (\n    <label\n      data-slot=\"label\"\n      className={cn(\n        \"inline-flex items-center gap-2 text-[14px] leading-none font-medium text-foreground select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n      {required && (\n        <span aria-hidden=\"true\" className=\"text-destructive\">\n          *\n        </span>\n      )}\n    </label>\n  );\n}\n\nexport { Label };\n",
       "type": "registry:ui"
     }
   ],

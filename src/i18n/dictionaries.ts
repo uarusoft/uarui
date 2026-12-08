@@ -95,6 +95,13 @@ export const DICTIONARIES = {
         theming: "Tokens & Theming",
         components: "Components",
         onThisPage: "On This Page",
+        groups: {
+          actionsDisplay: "Actions & Display",
+          formsInputs: "Forms & Inputs",
+          dateTime: "Date & Time",
+          overlaysMenus: "Overlays & Menus",
+          feedbackStatus: "Feedback & Status",
+        },
       },
       intro: {
         eyebrow: "Getting Started",
@@ -237,6 +244,13 @@ export const DICTIONARIES = {
         theming: "Tokens & Tema",
         components: "Componentes",
         onThisPage: "Nesta Página",
+        groups: {
+          actionsDisplay: "Ações e Exibição",
+          formsInputs: "Formulários e Entradas",
+          dateTime: "Data e Hora",
+          overlaysMenus: "Modais, Painéis e Menus",
+          feedbackStatus: "Feedback e Status",
+        },
       },
       intro: {
         eyebrow: "Primeiros Passos",

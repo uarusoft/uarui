@@ -62,15 +62,26 @@ A production-grade operational Data Table built for real business workflows:
 | `card` | Composable editorial card | `shadcn@latest add @uarui/card` |
 | `checkbox` | Tactile Base UI Checkbox | `shadcn@latest add @uarui/checkbox` |
 | `collapsible` | Base UI Collapsible container | `shadcn@latest add @uarui/collapsible` |
+| `combobox` | Searchable Base UI Combobox (single, multi chips, creatable tags) | `shadcn@latest add @uarui/combobox` |
+| `date-picker` | Hybrid segment & calendar date picker (Popover + mobile Sheet) | `shadcn@latest add @uarui/date-picker` |
+| `date-range-picker` | Two-month range date picker with presets and span constraints | `shadcn@latest add @uarui/date-range-picker` |
+| `dialog` | Accessible Base UI Dialog modal with size presets | `shadcn@latest add @uarui/dialog` |
 | `dropdown-menu` | Base UI Menu with checkbox/radio/submenus | `shadcn@latest add @uarui/dropdown-menu` |
+| `field` | Base UI Field & Fieldset with error/warning/success states | `shadcn@latest add @uarui/field` |
+| `file-upload` | Composable Input & Dropzone file upload (single & multiple) | `shadcn@latest add @uarui/file-upload` |
+| `form` | TanStack Form + Zod composition layer over UarUI Field | `shadcn@latest add @uarui/form` |
 | `input` | 44px recessed paper input | `shadcn@latest add @uarui/input` |
 | `input-group` | Composable input with inline addons | `shadcn@latest add @uarui/input-group` |
 | `label` | Accessible native form label | `shadcn@latest add @uarui/label` |
 | `navigation-menu` | Base UI Navigation Menu with hover underline | `shadcn@latest add @uarui/navigation-menu` |
+| `number-input` | Base UI NumberField with Intl formatting, steppers & scrub | `shadcn@latest add @uarui/number-input` |
 | `pop-confirm` | Lightweight inline confirmation popover | `shadcn@latest add @uarui/pop-confirm` |
 | `popover` | Base UI floating popover | `shadcn@latest add @uarui/popover` |
+| `progress` | Linear, segmented, ring & step progress indicators | `shadcn@latest add @uarui/progress` |
 | `select` | Base UI dropdown select | `shadcn@latest add @uarui/select` |
 | `sheet` | Base UI Dialog slide-over drawer | `shadcn@latest add @uarui/sheet` |
+| `sonner` | Stacked Base UI toast notifications with progress | `shadcn@latest add @uarui/sonner` |
+| `switch` | Accessible Base UI toggle switch with sizes, async loading & validation states | `shadcn@latest add @uarui/switch` |
 | `textarea` | Multi-line recessed paper textarea | `shadcn@latest add @uarui/textarea` |
 | `time-picker` | Hybrid scroll-snap time picker (Popover + mobile Sheet) | `shadcn@latest add @uarui/time-picker` |
 

@@ -6,13 +6,22 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
+export type InputGroupStatus = "default" | "error" | "warning" | "success";
+
+function InputGroup({
+  className,
+  status = "default",
+  ...props
+}: React.ComponentProps<"div"> & { status?: InputGroupStatus }) {
+  const effectiveStatus = status !== "default" ? status : undefined;
+
   return (
     <div
       data-slot="input-group"
+      data-status={effectiveStatus}
       role="group"
       className={cn(
-        "group/input-group relative flex h-9 w-full min-w-0 items-center rounded-sm border border-input bg-background transition-colors outline-none has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/20",
+        "group/input-group relative flex h-9 w-full min-w-0 items-center rounded-sm border border-input bg-background transition-colors outline-none has-disabled:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring/20 data-[status=error]:border-destructive data-[status=error]:has-[[data-slot=input-group-control]:focus-visible]:border-destructive data-[status=error]:has-[[data-slot=input-group-control]:focus-visible]:ring-2 data-[status=error]:has-[[data-slot=input-group-control]:focus-visible]:ring-destructive/20 data-[status=warning]:border-amber-500/80 data-[status=warning]:hover:border-amber-600 data-[status=warning]:has-[[data-slot=input-group-control]:focus-visible]:border-amber-600 data-[status=warning]:has-[[data-slot=input-group-control]:focus-visible]:ring-2 data-[status=warning]:has-[[data-slot=input-group-control]:focus-visible]:ring-amber-500/20 data-[status=success]:border-emerald-600/70 data-[status=success]:hover:border-emerald-700 data-[status=success]:has-[[data-slot=input-group-control]:focus-visible]:border-emerald-700 data-[status=success]:has-[[data-slot=input-group-control]:focus-visible]:ring-2 data-[status=success]:has-[[data-slot=input-group-control]:focus-visible]:ring-emerald-600/20",
         className,
       )}
       {...props}

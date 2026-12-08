@@ -352,7 +352,7 @@ Corner radii follow **concentric geometry** so nested elements never clash visua
 
 ## Components
 
-All 18 registry items live under `@uarui/*` (`registry.json`) and are built on **`@base-ui/react`** + **Tailwind CSS v4** + **CVA**.
+All 29 registry items live under `@uarui/*` (`registry.json`) and are built on **`@base-ui/react`** + **Tailwind CSS v4** + **CVA**.
 
 ### Composition Rule (Base UI `render` prop)
 
@@ -390,14 +390,25 @@ A 15-file modular operational Data Table (`components/data-table/*` + `lib/data-
 - **`@uarui/card`**: `20px` editorial container (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`).
 - **`@uarui/checkbox`**: Base UI Checkbox with `keepMounted` indicator and tactile `150ms` check transition.
 - **`@uarui/collapsible`**: Base UI Collapsible container.
+- **`@uarui/combobox`**: Searchable combobox built on Base UI Combobox supporting single selection, multi-select chips, creatable tags, 44px/36px/32px density sizes, and validation states.
+- **`@uarui/date-picker`**: Hybrid keyboard-segment and calendar date picker with native `Intl` (`Intl.DateTimeFormat` & `Intl.Locale`) `locale` and `formatOptions`, month/year views, active/highlighted/disabled date constraints, and responsive `Popover` (desktop) / bottom `Sheet` (mobile).
+- **`@uarui/date-range-picker`**: Two-month range date picker built on `DateCalendar` with native `Intl.DateTimeFormat.prototype.formatRange` and `Intl.Locale` support, hover range preview, presets, min/max span constraints, and responsive `Popover` / `Sheet`.
+- **`@uarui/dialog`**: Accessible modal dialog built on Base UI Dialog with `20px` editorial card framing, blurred backdrop, size presets (`sm`, `default`, `lg`, `xl`), and `220ms` scale/opacity transitions.
 - **`@uarui/dropdown-menu`**: Base UI Menu (`Item`, `CheckboxItem`, `RadioItem`, `Sub`, `Separator`).
-- **`@uarui/input` & `@uarui/textarea`**: Recessed paper form controls with cobalt focus ring (`ring-2 ring-ring/20`).
+- **`@uarui/field`**: Accessible, form-library-agnostic `Field`, `FieldLabel`, `FieldDescription`, `FieldMessage`, `FieldError`, `FieldGroup`, `FieldSet`, and `FieldLegend` primitives built on Base UI Field/Fieldset with standardized `default`, `error`, `warning`, and `success` validation states shared across form controls.
+- **`@uarui/file-upload`**: Composable file upload with Input and Dropzone variants, single and multiple modes, file validation, lifted context, and built-in determinate/indeterminate upload progress (`@base-ui/react/progress`) with animated completion feedback.
+- **`@uarui/form`**: TanStack Form + Zod composition layer (`Form`, `FormField`, `FormMessage`, `FormSection`, `useFormField`) over UarUI `Field` with automatic Standard Schema error extraction and validation state mapping.
+- **`@uarui/input` & `@uarui/textarea`**: Recessed paper form controls with cobalt focus ring (`ring-2 ring-ring/20`) and `default` / `error` / `warning` / `success` validation states.
 - **`@uarui/input-group`**: Composable `h-9` input with inline-start/end `size-3.5` icon addons and `rounded-[6px]` action buttons.
 - **`@uarui/label`**: Native accessible `<label>`.
 - **`@uarui/navigation-menu`**: Base UI NavigationMenu with left-to-right `2px` underline and smooth popup viewport.
+- **`@uarui/number-input`**: Accessible numeric input built on Base UI NumberField with `Intl` formatting, keyboard `spinbutton` stepping, `split`/`stacked`/`none` steppers, and pointer scrub.
 - **`@uarui/popover` & `@uarui/pop-confirm`**: Trigger-anchored floating popover and lightweight destructive confirmation popover.
+- **`@uarui/progress`**: Operational progress indicators built on Base UI Progress featuring linear bars, segmented quota meters, circular rings, and workflow step pipelines.
 - **`@uarui/select`**: Base UI Select dropdown (`h-8` default, `h-7` small).
 - **`@uarui/sheet`**: Base UI Dialog slide-over drawer (`left`, `right`, `top`, `bottom`).
+- **`@uarui/sonner`**: Stacked toast notifications built on Base UI Toast & Progress with 6 corner positions, swipe-to-dismiss, customizable default cards, and indeterminate/determinate loading progress.
+- **`@uarui/switch`**: Accessible toggle switch built on Base UI Switch with `default` and `sm` sizes, hairline thumb motion, async Promise loading state, and `default` / `error` / `warning` / `success` validation states.
 - **`@uarui/textarea`**: Multi-line recessed paper textarea.
 - **`@uarui/time-picker`**: Hybrid scroll-snap drum time picker with desktop keyboard segment entry (`spinbutton`), `24h`/`12h` formats, optional seconds, timezone-aware `Now`, and responsive `Popover` (desktop) / bottom `Sheet` (mobile).
 

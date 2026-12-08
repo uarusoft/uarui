@@ -21,26 +21,45 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn("flex flex-1 text-left", className)}
+      className={cn("flex min-w-0 flex-1 truncate text-left", className)}
       {...props}
     />
   );
 }
 
+export type SelectStatus = "default" | "error" | "warning" | "success";
+export type SelectSize = "default" | "sm" | "xs";
+
+const SELECT_TRIGGER_SIZE_CLASSES: Record<SelectSize, string> = {
+  default: "h-[44px] px-3.5 text-[15px]",
+  sm: "h-9 px-3 text-[14px]",
+  xs: "h-8 px-2.5 text-[13px]",
+};
+
 function SelectTrigger({
   className,
   size = "default",
+  status = "default",
+  "aria-invalid": ariaInvalid,
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
-  size?: "sm" | "default";
+  size?: SelectSize;
+  status?: SelectStatus;
 }) {
+  const effectiveStatus = status !== "default" ? status : undefined;
+  const effectiveAriaInvalid =
+    ariaInvalid ?? (status === "error" ? true : undefined);
+
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
+      data-status={effectiveStatus}
+      aria-invalid={effectiveAriaInvalid}
       className={cn(
-        "flex w-fit items-center justify-between gap-1.5 rounded-sm border border-input bg-background py-1.5 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none cursor-pointer focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50 data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex w-full min-w-0 items-center justify-between gap-2 rounded-sm border border-input bg-background text-foreground whitespace-nowrap transition-colors duration-[180ms] ease-uaru outline-none select-none cursor-pointer hover:border-border-strong focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 data-invalid:border-destructive data-invalid:focus-visible:border-destructive data-invalid:focus-visible:ring-2 data-invalid:focus-visible:ring-destructive/20 data-[status=error]:border-destructive data-[status=error]:hover:border-destructive data-[status=error]:focus-visible:border-destructive data-[status=error]:focus-visible:ring-2 data-[status=error]:focus-visible:ring-destructive/20 data-[status=warning]:border-amber-500/80 data-[status=warning]:hover:border-amber-600 data-[status=warning]:focus-visible:border-amber-600 data-[status=warning]:focus-visible:ring-2 data-[status=warning]:focus-visible:ring-amber-500/20 data-[status=success]:border-emerald-600/70 data-[status=success]:hover:border-emerald-700 data-[status=success]:focus-visible:border-emerald-700 data-[status=success]:focus-visible:ring-2 data-[status=success]:focus-visible:ring-emerald-600/20 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-placeholder:text-muted-foreground/70 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        SELECT_TRIGGER_SIZE_CLASSES[size],
         className,
       )}
       {...props}
@@ -48,7 +67,7 @@ function SelectTrigger({
       {children}
       <SelectPrimitive.Icon
         render={
-          <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+          <ChevronDownIcon className="pointer-events-none size-4 shrink-0 text-muted-foreground" />
         }
       />
     </SelectPrimitive.Trigger>
@@ -83,7 +102,7 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-50 max-h-(--available-height) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md transition-[opacity,transform] duration-[160ms] ease-[var(--ease-out)] data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-starting-style:scale-[0.96] data-starting-style:opacity-0 motion-reduce:transition-opacity motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
+            "relative isolate z-50 max-h-(--available-height) min-w-[max(8rem,var(--anchor-width))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md transition-[opacity,transform] duration-[160ms] ease-[var(--ease-out)] data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-starting-style:scale-[0.96] data-starting-style:opacity-0 motion-reduce:transition-opacity motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
             className,
           )}
           {...props}

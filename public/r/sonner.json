@@ -1,0 +1,194 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonner",
+  "title": "Sonner",
+  "description": "Stacked toast notifications built on Base UI Toast & Progress with 6 corner positions, swipe-to-dismiss, customizable default cards, and indeterminate/determinate loading progress.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@uarui/button"
+  ],
+  "files": [
+    {
+      "path": "registry/uarui/ui/sonner.tsx",
+      "content": "\"use client\";\n\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\";\nimport { Toast as ToastPrimitive } from \"@base-ui/react/toast\";\nimport type {\n  ToastManager,\n  ToastManagerAddOptions,\n  ToastManagerUpdateOptions,\n} from \"@base-ui/react/toast\";\nimport { CircleAlert, Info, TriangleAlert, X } from \"lucide-react\";\nimport * as React from \"react\";\nimport { Button } from \"@/components/ui/button\";\nimport { cn } from \"@/lib/utils\";\n\n/* ───────────────────────────────────────────────────────────────────────────\n * Types\n * ─────────────────────────────────────────────────────────────────────────── */\n\nexport type ToastPosition =\n  | \"top-left\"\n  | \"top-center\"\n  | \"top-right\"\n  | \"bottom-left\"\n  | \"bottom-center\"\n  | \"bottom-right\";\n\nexport type ToastType =\n  | \"default\"\n  | \"success\"\n  | \"info\"\n  | \"warning\"\n  | \"error\"\n  | \"loading\";\n\nexport interface ToastActionConfig {\n  label: string;\n  onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;\n}\n\nexport interface ToastData {\n  progress?: number | null;\n  icon?: React.ReactNode;\n  action?: ToastActionConfig;\n  cancel?: ToastActionConfig;\n  closeButton?: boolean;\n  className?: string;\n  renderCustom?: (\n    toast: ToastPrimitive.Root.ToastObject<ToastData>,\n  ) => React.ReactNode;\n}\n\nexport interface ToastOptions {\n  id?: string;\n  description?: React.ReactNode;\n  type?: ToastType;\n  timeout?: number;\n  priority?: \"low\" | \"high\";\n  progress?: number | null;\n  icon?: React.ReactNode;\n  action?: ToastActionConfig;\n  cancel?: ToastActionConfig;\n  closeButton?: boolean;\n  className?: string;\n  onClose?: () => void;\n  onRemove?: () => void;\n}\n\nexport type ToastIcons = Partial<\n  Record<Exclude<ToastType, \"default\">, React.ReactNode>\n>;\n\nexport interface ToasterDefaultOptions {\n  timeout?: number;\n  closeButton?: boolean;\n  className?: string;\n  titleClassName?: string;\n  descriptionClassName?: string;\n  actionClassName?: string;\n  cancelClassName?: string;\n  icons?: ToastIcons;\n}\n\nexport interface ToastPromiseMessages<Value> {\n  loading: React.ReactNode | (ToastOptions & { title: React.ReactNode });\n  success:\n    | React.ReactNode\n    | (ToastOptions & { title: React.ReactNode })\n    | ((\n        result: Value,\n      ) => React.ReactNode | (ToastOptions & { title: React.ReactNode }));\n  error:\n    | React.ReactNode\n    | (ToastOptions & { title: React.ReactNode })\n    | ((\n        error: unknown,\n      ) => React.ReactNode | (ToastOptions & { title: React.ReactNode }));\n}\n\nexport interface ToasterProps {\n  position?: ToastPosition;\n  limit?: number;\n  timeout?: number;\n  manager?: ToastManager<ToastData>;\n  toastOptions?: ToasterDefaultOptions;\n  renderToast?: (\n    toast: ToastPrimitive.Root.ToastObject<ToastData>,\n  ) => React.ReactNode;\n  className?: string;\n}\n\nexport interface SonnerToastFn {\n  (title: React.ReactNode, options?: ToastOptions): string;\n  success: (title: React.ReactNode, options?: ToastOptions) => string;\n  info: (title: React.ReactNode, options?: ToastOptions) => string;\n  warning: (title: React.ReactNode, options?: ToastOptions) => string;\n  error: (title: React.ReactNode, options?: ToastOptions) => string;\n  loading: (title: React.ReactNode, options?: ToastOptions) => string;\n  progress: (\n    id: string,\n    progress: number | null,\n    updates?: Partial<ToastOptions> & { title?: React.ReactNode },\n  ) => void;\n  promise: <Value>(\n    promise: Promise<Value>,\n    messages: ToastPromiseMessages<Value>,\n  ) => Promise<Value>;\n  custom: (\n    renderCustom: (\n      toast: ToastPrimitive.Root.ToastObject<ToastData>,\n    ) => React.ReactNode,\n    options?: ToastOptions,\n  ) => string;\n  update: (\n    id: string,\n    updates: Partial<ToastOptions> & { title?: React.ReactNode },\n  ) => void;\n  dismiss: (id?: string) => void;\n}\n\nexport interface SonnerController {\n  toast: SonnerToastFn;\n  toastManager: ToastManager<ToastData>;\n}\n\n/* ───────────────────────────────────────────────────────────────────────────\n * Helpers & Manager Factory\n * ─────────────────────────────────────────────────────────────────────────── */\n\nconst DEFAULT_DISMISS_TIMEOUT = 4500;\n\nfunction clampProgress(progress: number | null | undefined): number | null {\n  if (progress === null || progress === undefined || Number.isNaN(progress)) {\n    return null;\n  }\n  return Math.max(0, Math.min(100, progress));\n}\n\nfunction normalizeToastType(type: string | undefined): ToastType {\n  switch (type) {\n    case \"success\":\n    case \"info\":\n    case \"warning\":\n    case \"error\":\n    case \"loading\":\n      return type;\n    default:\n      return \"default\";\n  }\n}\n\nfunction buildToastData(options?: ToastOptions): ToastData {\n  const data: ToastData = {};\n  if (options?.progress !== undefined) {\n    data.progress = clampProgress(options.progress);\n  }\n  if (options?.icon !== undefined) data.icon = options.icon;\n  if (options?.action !== undefined) data.action = options.action;\n  if (options?.cancel !== undefined) data.cancel = options.cancel;\n  if (options?.closeButton !== undefined) {\n    data.closeButton = options.closeButton;\n  }\n  if (options?.className !== undefined) data.className = options.className;\n  return data;\n}\n\nfunction mergeToastData(\n  prevData: ToastData | undefined,\n  updates: Partial<ToastOptions>,\n  progressOverride?: number | null,\n): ToastData {\n  const next: ToastData = { ...prevData };\n  if (progressOverride !== undefined) {\n    next.progress = clampProgress(progressOverride);\n  } else if (updates.progress !== undefined) {\n    next.progress = clampProgress(updates.progress);\n  }\n  if (updates.icon !== undefined) next.icon = updates.icon;\n  if (updates.action !== undefined) next.action = updates.action;\n  if (updates.cancel !== undefined) next.cancel = updates.cancel;\n  if (updates.closeButton !== undefined) next.closeButton = updates.closeButton;\n  if (updates.className !== undefined) next.className = updates.className;\n  return next;\n}\n\nfunction toAddOptions(\n  title: React.ReactNode,\n  options?: ToastOptions,\n  forcedType?: ToastType,\n): ToastManagerAddOptions<ToastData> {\n  const resolvedType = forcedType ?? options?.type ?? \"default\";\n  const resolvedTimeout =\n    options?.timeout !== undefined\n      ? options.timeout\n      : resolvedType === \"loading\"\n        ? 0\n        : undefined;\n\n  const data = buildToastData(options);\n  if (resolvedType === \"loading\" && data.progress === undefined) {\n    data.progress = null;\n  }\n\n  return {\n    id: options?.id,\n    title,\n    description: options?.description,\n    type: resolvedType,\n    timeout: resolvedTimeout,\n    priority: options?.priority,\n    onClose: options?.onClose,\n    onRemove: options?.onRemove,\n    data,\n  };\n}\n\nfunction isToastMessageObject(\n  value: unknown,\n): value is ToastOptions & { title: React.ReactNode } {\n  return (\n    typeof value === \"object\" &&\n    value !== null &&\n    !React.isValidElement(value) &&\n    \"title\" in value\n  );\n}\n\nfunction toPromiseUpdateOptions(\n  entry: React.ReactNode | (ToastOptions & { title: React.ReactNode }),\n  forcedType: \"loading\" | \"success\" | \"error\",\n  defaultTimeout: number,\n): ToastManagerUpdateOptions<ToastData> {\n  if (isToastMessageObject(entry)) {\n    const { title, ...rest } = entry;\n    const data = buildToastData(rest);\n    if (forcedType === \"loading\" && data.progress === undefined) {\n      data.progress = null;\n    }\n    return {\n      title,\n      description: rest.description,\n      type: forcedType,\n      timeout: rest.timeout ?? defaultTimeout,\n      priority: rest.priority,\n      onClose: rest.onClose,\n      onRemove: rest.onRemove,\n      data,\n    };\n  }\n\n  return {\n    title: entry,\n    description: undefined,\n    type: forcedType,\n    timeout: defaultTimeout,\n    data: forcedType === \"loading\" ? { progress: null } : {},\n  };\n}\n\nexport function createSonner(): SonnerController {\n  const manager = ToastPrimitive.createToastManager<ToastData>();\n\n  const toast = ((title: React.ReactNode, options?: ToastOptions) =>\n    manager.add(toAddOptions(title, options))) as SonnerToastFn;\n\n  toast.success = (title, options) =>\n    manager.add(toAddOptions(title, options, \"success\"));\n\n  toast.info = (title, options) =>\n    manager.add(toAddOptions(title, options, \"info\"));\n\n  toast.warning = (title, options) =>\n    manager.add(toAddOptions(title, options, \"warning\"));\n\n  toast.error = (title, options) =>\n    manager.add(toAddOptions(title, options, \"error\"));\n\n  toast.loading = (title, options) =>\n    manager.add(toAddOptions(title, options, \"loading\"));\n\n  toast.progress = (id, progress, updates = {}) => {\n    manager.update<ToastData>(id, (prev) => {\n      const nextType = updates.type ?? \"loading\";\n      const nextTimeout =\n        updates.timeout !== undefined\n          ? updates.timeout\n          : nextType !== \"loading\"\n            ? DEFAULT_DISMISS_TIMEOUT\n            : (prev.timeout ?? 0);\n\n      return {\n        ...(updates.title !== undefined && { title: updates.title }),\n        ...(updates.description !== undefined && {\n          description: updates.description,\n        }),\n        type: nextType,\n        timeout: nextTimeout,\n        ...(updates.priority !== undefined && { priority: updates.priority }),\n        ...(updates.onClose !== undefined && { onClose: updates.onClose }),\n        ...(updates.onRemove !== undefined && { onRemove: updates.onRemove }),\n        data: mergeToastData(prev.data, updates, progress),\n      };\n    });\n  };\n\n  toast.promise = (promiseValue, messages) =>\n    manager.promise(promiseValue, {\n      loading: toPromiseUpdateOptions(messages.loading, \"loading\", 0),\n      success: (result) =>\n        toPromiseUpdateOptions(\n          typeof messages.success === \"function\"\n            ? messages.success(result)\n            : messages.success,\n          \"success\",\n          DEFAULT_DISMISS_TIMEOUT,\n        ),\n      error: (err) =>\n        toPromiseUpdateOptions(\n          typeof messages.error === \"function\"\n            ? messages.error(err)\n            : messages.error,\n          \"error\",\n          DEFAULT_DISMISS_TIMEOUT,\n        ),\n    });\n\n  toast.custom = (renderCustom, options) => {\n    const base = toAddOptions(undefined, options);\n    return manager.add({\n      ...base,\n      data: {\n        ...base.data,\n        renderCustom,\n      },\n    });\n  };\n\n  toast.update = (id, updates) => {\n    manager.update<ToastData>(id, (prev) => {\n      const nextType = updates.type ?? prev.type;\n      let nextTimeout = updates.timeout;\n      if (nextTimeout === undefined) {\n        if (prev.type === \"loading\" && nextType !== \"loading\") {\n          nextTimeout = DEFAULT_DISMISS_TIMEOUT;\n        } else if (prev.type !== \"loading\" && nextType === \"loading\") {\n          nextTimeout = 0;\n        }\n      }\n\n      return {\n        ...(updates.title !== undefined && { title: updates.title }),\n        ...(updates.description !== undefined && {\n          description: updates.description,\n        }),\n        type: nextType,\n        ...(nextTimeout !== undefined && { timeout: nextTimeout }),\n        ...(updates.priority !== undefined && { priority: updates.priority }),\n        ...(updates.onClose !== undefined && { onClose: updates.onClose }),\n        ...(updates.onRemove !== undefined && { onRemove: updates.onRemove }),\n        data: mergeToastData(prev.data, updates),\n      };\n    });\n  };\n\n  toast.dismiss = (id) => {\n    manager.close(id);\n  };\n\n  return { toast, toastManager: manager };\n}\n\nexport const { toast, toastManager } = createSonner();\n\n/* ───────────────────────────────────────────────────────────────────────────\n * UI Components\n * ─────────────────────────────────────────────────────────────────────────── */\n\nexport interface ToastStatusIconProps extends React.ComponentProps<\"span\"> {\n  type: ToastType;\n  progress?: number | null;\n}\n\nexport function ToastStatusIcon({\n  type,\n  progress = null,\n  className,\n  ...props\n}: ToastStatusIconProps) {\n  if (type === \"default\") return null;\n\n  if (type === \"loading\") {\n    if (typeof progress === \"number\") {\n      const clamped = clampProgress(progress) ?? 0;\n      return (\n        <span\n          role=\"status\"\n          aria-label={`Loading ${Math.round(clamped)}%`}\n          data-slot=\"toast-status-icon\"\n          data-type=\"loading\"\n          className={cn(\n            \"mt-0.5 inline-flex size-4 shrink-0 items-center justify-center\",\n            className,\n          )}\n          {...props}\n        >\n          <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" className=\"size-4\">\n            <circle\n              cx=\"10\"\n              cy=\"10\"\n              r=\"7.5\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              strokeWidth=\"2\"\n              className=\"text-border-strong\"\n            />\n            <circle\n              cx=\"10\"\n              cy=\"10\"\n              r=\"7.5\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              strokeWidth=\"2\"\n              strokeLinecap=\"round\"\n              pathLength=\"100\"\n              strokeDasharray=\"100\"\n              strokeDashoffset={100 - clamped}\n              className=\"origin-center -rotate-90 text-primary transition-[stroke-dashoffset] duration-[150ms] ease-linear motion-reduce:transition-none\"\n            />\n          </svg>\n        </span>\n      );\n    }\n\n    return (\n      <span\n        role=\"status\"\n        aria-label=\"Loading\"\n        data-slot=\"toast-status-icon\"\n        data-type=\"loading\"\n        className={cn(\n          \"mt-0.5 inline-flex size-4 shrink-0 items-center justify-center\",\n          className,\n        )}\n        {...props}\n      >\n        <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" className=\"size-4\">\n          <circle\n            cx=\"10\"\n            cy=\"10\"\n            r=\"7.5\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"2\"\n            className=\"text-border-strong\"\n          />\n          <circle\n            cx=\"10\"\n            cy=\"10\"\n            r=\"7.5\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"2\"\n            strokeLinecap=\"round\"\n            pathLength=\"100\"\n            strokeDasharray=\"28 72\"\n            className=\"uaru-toast-spin origin-center text-primary\"\n          />\n        </svg>\n      </span>\n    );\n  }\n\n  if (type === \"success\") {\n    return (\n      <span\n        role=\"status\"\n        aria-label=\"Success\"\n        data-slot=\"toast-status-icon\"\n        data-type=\"success\"\n        className={cn(\n          \"uaru-toast-status-enter inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-700\",\n          className,\n        )}\n        {...props}\n      >\n        <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" className=\"size-3.5\">\n          <path\n            d=\"M3.5 8.5 6.5 11.5 12.5 5\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"1.9\"\n            strokeLinecap=\"round\"\n            strokeLinejoin=\"round\"\n            pathLength=\"1\"\n            className=\"uaru-toast-check-path\"\n          />\n        </svg>\n      </span>\n    );\n  }\n\n  if (type === \"info\") {\n    return (\n      <span\n        role=\"status\"\n        aria-label=\"Info\"\n        data-slot=\"toast-status-icon\"\n        data-type=\"info\"\n        className={cn(\n          \"mt-0.5 inline-flex size-4 shrink-0 items-center justify-center text-primary\",\n          className,\n        )}\n        {...props}\n      >\n        <Info className=\"size-4\" aria-hidden=\"true\" />\n      </span>\n    );\n  }\n\n  if (type === \"warning\") {\n    return (\n      <span\n        role=\"status\"\n        aria-label=\"Warning\"\n        data-slot=\"toast-status-icon\"\n        data-type=\"warning\"\n        className={cn(\n          \"mt-0.5 inline-flex size-4 shrink-0 items-center justify-center text-amber-600\",\n          className,\n        )}\n        {...props}\n      >\n        <TriangleAlert className=\"size-4\" aria-hidden=\"true\" />\n      </span>\n    );\n  }\n\n  return (\n    <span\n      role=\"status\"\n      aria-label=\"Error\"\n      data-slot=\"toast-status-icon\"\n      data-type=\"error\"\n      className={cn(\n        \"mt-0.5 inline-flex size-4 shrink-0 items-center justify-center text-destructive\",\n        className,\n      )}\n      {...props}\n    >\n      <CircleAlert className=\"size-4\" aria-hidden=\"true\" />\n    </span>\n  );\n}\n\nexport interface ToastProgressProps\n  extends Omit<\n    React.ComponentProps<typeof ProgressPrimitive.Root>,\n    \"value\" | \"className\"\n  > {\n  type: ToastType;\n  progress?: number | null;\n  className?: string;\n}\n\nexport function ToastProgress({\n  type,\n  progress = null,\n  className,\n  \"aria-label\": ariaLabel,\n  ...props\n}: ToastProgressProps) {\n  if (type !== \"loading\" && type !== \"success\") return null;\n\n  const progressValue = type === \"success\" ? 100 : clampProgress(progress);\n\n  return (\n    <ProgressPrimitive.Root\n      value={progressValue}\n      aria-label={ariaLabel ?? \"Toast progress\"}\n      data-slot=\"toast-progress\"\n      data-type={type}\n      className={cn(\n        \"pointer-events-none absolute inset-x-0 bottom-0 transition-opacity duration-[220ms] delay-[160ms] ease-[var(--ease-out)]\",\n        type === \"success\" ? \"opacity-0\" : \"opacity-100\",\n        className,\n      )}\n      {...props}\n    >\n      <ProgressPrimitive.Track className=\"relative h-[2px] w-full overflow-hidden bg-primary/10\">\n        <ProgressPrimitive.Indicator\n          style={\n            typeof progressValue === \"number\"\n              ? {\n                  width: \"100%\",\n                  transform: `scaleX(${Math.max(0, Math.min(1, progressValue / 100))})`,\n                }\n              : undefined\n          }\n          className={cn(\n            typeof progressValue === \"number\"\n              ? \"h-full origin-left bg-primary transition-transform duration-[150ms] ease-linear motion-reduce:transition-none\"\n              : \"uaru-toast-indeterminate h-full w-[38%] rounded-full bg-primary\",\n          )}\n        />\n      </ProgressPrimitive.Track>\n    </ProgressPrimitive.Root>\n  );\n}\n\nexport interface ToastCardProps {\n  toast: ToastPrimitive.Root.ToastObject<ToastData>;\n  toastOptions?: ToasterDefaultOptions;\n}\n\nexport function ToastCard({ toast: toastObj, toastOptions }: ToastCardProps) {\n  const { close } = ToastPrimitive.useToastManager();\n  const type = normalizeToastType(toastObj.type);\n  const progress = toastObj.data?.progress ?? null;\n  const action = toastObj.data?.action;\n  const cancel = toastObj.data?.cancel;\n  const showCloseButton =\n    toastObj.data?.closeButton ?? toastOptions?.closeButton ?? true;\n\n  const customIcon =\n    toastObj.data?.icon !== undefined\n      ? toastObj.data.icon\n      : type !== \"default\"\n        ? toastOptions?.icons?.[type]\n        : undefined;\n\n  return (\n    <div\n      data-slot=\"toast-card\"\n      data-type={type}\n      className={cn(\n        \"relative flex w-full items-start gap-3 overflow-hidden rounded-md border border-border bg-card p-3.5 text-card-foreground shadow-md data-[type=error]:border-destructive/25\",\n        toastOptions?.className,\n        toastObj.data?.className,\n      )}\n    >\n      {customIcon !== undefined ? (\n        customIcon !== null &&\n        customIcon !== false && (\n          <span className=\"mt-0.5 shrink-0\">{customIcon}</span>\n        )\n      ) : (\n        <ToastStatusIcon type={type} progress={progress} />\n      )}\n\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        {toastObj.title != null && (\n          <div className=\"flex items-baseline justify-between gap-2\">\n            <ToastPrimitive.Title\n              data-slot=\"toast-title\"\n              className={cn(\n                \"text-[13.5px] leading-snug font-medium text-foreground\",\n                toastOptions?.titleClassName,\n              )}\n            >\n              {toastObj.title}\n            </ToastPrimitive.Title>\n            {type === \"loading\" && typeof progress === \"number\" && (\n              <span className=\"shrink-0 font-mono text-[11.5px] tabular-nums text-primary\">\n                {Math.round(clampProgress(progress) ?? 0)}%\n              </span>\n            )}\n          </div>\n        )}\n\n        {toastObj.description != null && (\n          <ToastPrimitive.Description\n            data-slot=\"toast-description\"\n            className={cn(\n              \"text-[12.5px] leading-relaxed text-muted-foreground\",\n              toastOptions?.descriptionClassName,\n            )}\n          >\n            {toastObj.description}\n          </ToastPrimitive.Description>\n        )}\n\n        {(cancel || action) && (\n          <div className=\"mt-1.5 flex items-center gap-1.5\">\n            {cancel && (\n              <Button\n                type=\"button\"\n                variant=\"ghost\"\n                size=\"xs\"\n                data-slot=\"toast-cancel\"\n                className={toastOptions?.cancelClassName}\n                onClick={(e) => {\n                  cancel.onClick(e);\n                  if (!e.defaultPrevented) {\n                    close(toastObj.id);\n                  }\n                }}\n              >\n                {cancel.label}\n              </Button>\n            )}\n            {action && (\n              <Button\n                type=\"button\"\n                variant=\"outline\"\n                size=\"xs\"\n                data-slot=\"toast-action\"\n                className={toastOptions?.actionClassName}\n                onClick={(e) => {\n                  action.onClick(e);\n                  if (!e.defaultPrevented) {\n                    close(toastObj.id);\n                  }\n                }}\n              >\n                {action.label}\n              </Button>\n            )}\n          </div>\n        )}\n      </div>\n\n      {showCloseButton && (\n        <ToastPrimitive.Close\n          data-slot=\"toast-close\"\n          aria-label=\"Close notification\"\n          render={\n            <Button\n              variant=\"ghost\"\n              size=\"icon-xs\"\n              className=\"size-6 -mr-1 -mt-0.5 shrink-0 rounded-[6px] text-muted-foreground hover:text-foreground\"\n            />\n          }\n        >\n          <X className=\"size-3.5\" aria-hidden=\"true\" />\n        </ToastPrimitive.Close>\n      )}\n\n      <ToastProgress type={type} progress={progress} />\n    </div>\n  );\n}\n\nconst VIEWPORT_POSITION_CLASSES: Record<ToastPosition, string> = {\n  \"top-left\": \"fixed top-4 left-4 sm:top-6 sm:left-6\",\n  \"top-center\": \"fixed top-4 left-1/2 -translate-x-1/2 sm:top-6\",\n  \"top-right\": \"fixed top-4 right-4 sm:top-6 sm:right-6\",\n  \"bottom-left\": \"fixed bottom-4 left-4 sm:bottom-6 sm:left-6\",\n  \"bottom-center\": \"fixed bottom-4 left-1/2 -translate-x-1/2 sm:bottom-6\",\n  \"bottom-right\": \"fixed bottom-4 right-4 sm:bottom-6 sm:right-6\",\n};\n\nconst SWIPE_DIRECTIONS: Record<\n  ToastPosition,\n  (\"up\" | \"down\" | \"left\" | \"right\")[]\n> = {\n  \"top-left\": [\"up\", \"left\"],\n  \"top-center\": [\"up\"],\n  \"top-right\": [\"up\", \"right\"],\n  \"bottom-left\": [\"down\", \"left\"],\n  \"bottom-center\": [\"down\"],\n  \"bottom-right\": [\"down\", \"right\"],\n};\n\nfunction ToastList({\n  position,\n  toastOptions,\n  renderToast,\n}: {\n  position: ToastPosition;\n  toastOptions?: ToasterDefaultOptions;\n  renderToast?: (\n    toast: ToastPrimitive.Root.ToastObject<ToastData>,\n  ) => React.ReactNode;\n}) {\n  const { toasts } = ToastPrimitive.useToastManager<ToastData>();\n  const placement = position.startsWith(\"top\") ? \"top\" : \"bottom\";\n  const swipeDirection = SWIPE_DIRECTIONS[position];\n\n  return (\n    <>\n      {toasts.map((t) => (\n        <ToastPrimitive.Root\n          key={t.id}\n          toast={t}\n          swipeDirection={swipeDirection}\n          data-placement={placement}\n          className=\"uaru-toast-root\"\n        >\n          <ToastPrimitive.Content className=\"uaru-toast-content\">\n            {t.data?.renderCustom\n              ? t.data.renderCustom(t)\n              : renderToast\n                ? renderToast(t)\n                : <ToastCard toast={t} toastOptions={toastOptions} />}\n          </ToastPrimitive.Content>\n        </ToastPrimitive.Root>\n      ))}\n    </>\n  );\n}\n\nexport function Toaster({\n  position = \"bottom-right\",\n  limit = 4,\n  timeout,\n  manager = toastManager,\n  toastOptions,\n  renderToast,\n  className,\n}: ToasterProps) {\n  const resolvedTimeout =\n    timeout ?? toastOptions?.timeout ?? DEFAULT_DISMISS_TIMEOUT;\n\n  return (\n    <ToastPrimitive.Provider\n      timeout={resolvedTimeout}\n      limit={limit}\n      toastManager={manager}\n    >\n      <ToastPrimitive.Portal>\n        <ToastPrimitive.Viewport\n          data-slot=\"toaster\"\n          data-position={position}\n          className={cn(\n            \"z-50 flex w-[calc(100%-2rem)] max-w-[380px] flex-col outline-none\",\n            VIEWPORT_POSITION_CLASSES[position],\n            className,\n          )}\n        >\n          <ToastList\n            position={position}\n            toastOptions={toastOptions}\n            renderToast={renderToast}\n          />\n        </ToastPrimitive.Viewport>\n      </ToastPrimitive.Portal>\n    </ToastPrimitive.Provider>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "css": {
+    "@keyframes uaru-toast-spin": {
+      "from": {
+        "transform": "rotate(0deg)"
+      },
+      "to": {
+        "transform": "rotate(360deg)"
+      }
+    },
+    "@keyframes uaru-toast-indeterminate": {
+      "0%": {
+        "transform": "translateX(-110%)"
+      },
+      "100%": {
+        "transform": "translateX(300%)"
+      }
+    },
+    "@keyframes uaru-toast-pulse": {
+      "0%, 100%": {
+        "opacity": "0.35"
+      },
+      "50%": {
+        "opacity": "0.9"
+      }
+    },
+    "@keyframes uaru-toast-check-pop": {
+      "0%": {
+        "opacity": "0",
+        "transform": "scale(0.92)"
+      },
+      "100%": {
+        "opacity": "1",
+        "transform": "scale(1)"
+      }
+    },
+    "@keyframes uaru-toast-check-draw": {
+      "0%": {
+        "stroke-dashoffset": "1"
+      },
+      "100%": {
+        "stroke-dashoffset": "0"
+      }
+    },
+    ".uaru-toast-spin": {
+      "animation": "uaru-toast-spin 800ms linear infinite"
+    },
+    ".uaru-toast-indeterminate": {
+      "animation": "uaru-toast-indeterminate 1.35s var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1)) infinite"
+    },
+    ".uaru-toast-status-enter": {
+      "animation": "uaru-toast-check-pop 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both"
+    },
+    ".uaru-toast-check-path": {
+      "stroke-dasharray": "1",
+      "stroke-dashoffset": "1",
+      "animation": "uaru-toast-check-draw 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) 40ms both"
+    },
+    ".uaru-toast-root": {
+      "--gap": "12px",
+      "--peek": "12px",
+      "--scale": "calc(max(0, 1 - var(--toast-index) * 0.05))",
+      "--shrink": "calc(1 - var(--scale))",
+      "--height": "var(--toast-frontmost-height, var(--toast-height))",
+      "position": "absolute",
+      "left": "0",
+      "right": "0",
+      "margin": "0 auto",
+      "width": "100%",
+      "z-index": "calc(1000 - var(--toast-index))",
+      "height": "var(--height)",
+      "user-select": "none",
+      "transition": "transform 360ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), opacity 280ms ease, height 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1))",
+      "&[data-placement=\"bottom\"]": {
+        "bottom": "0",
+        "transform-origin": "bottom center",
+        "transform": "translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) - (var(--toast-index) * var(--peek)) - (var(--shrink) * var(--height)))) scale(var(--scale))",
+        "&[data-expanded]": {
+          "height": "var(--toast-height)",
+          "transform": "translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-offset-y) * -1 + (var(--toast-index) * var(--gap) * -1) + var(--toast-swipe-movement-y)))"
+        },
+        "&[data-starting-style], &[data-ending-style]:not([data-limited]):not([data-swipe-direction])": {
+          "transform": "translateY(120%)",
+          "opacity": "0"
+        },
+        "&::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "left": "0",
+          "top": "100%",
+          "width": "100%",
+          "height": "calc(var(--gap) + 1px)"
+        }
+      },
+      "&[data-placement=\"top\"]": {
+        "top": "0",
+        "transform-origin": "top center",
+        "transform": "translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-swipe-movement-y) + (var(--toast-index) * var(--peek)) + (var(--shrink) * var(--height)))) scale(var(--scale))",
+        "&[data-expanded]": {
+          "height": "var(--toast-height)",
+          "transform": "translateX(var(--toast-swipe-movement-x)) translateY(calc(var(--toast-offset-y) + (var(--toast-index) * var(--gap)) + var(--toast-swipe-movement-y)))"
+        },
+        "&[data-starting-style], &[data-ending-style]:not([data-limited]):not([data-swipe-direction])": {
+          "transform": "translateY(-120%)",
+          "opacity": "0"
+        },
+        "&::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "left": "0",
+          "bottom": "100%",
+          "width": "100%",
+          "height": "calc(var(--gap) + 1px)"
+        }
+      },
+      "&[data-swiping]": {
+        "transition": "none"
+      },
+      "&[data-limited]": {
+        "opacity": "0",
+        "pointer-events": "none"
+      },
+      "&[data-ending-style][data-swipe-direction=\"down\"]": {
+        "transform": "translateY(calc(var(--toast-swipe-movement-y) + 120%))",
+        "opacity": "0"
+      },
+      "&[data-ending-style][data-swipe-direction=\"up\"]": {
+        "transform": "translateY(calc(var(--toast-swipe-movement-y) - 120%))",
+        "opacity": "0"
+      },
+      "&[data-ending-style][data-swipe-direction=\"right\"]": {
+        "transform": "translateX(calc(var(--toast-swipe-movement-x) + 120%)) translateY(var(--toast-swipe-movement-y))",
+        "opacity": "0"
+      },
+      "&[data-ending-style][data-swipe-direction=\"left\"]": {
+        "transform": "translateX(calc(var(--toast-swipe-movement-x) - 120%)) translateY(var(--toast-swipe-movement-y))",
+        "opacity": "0"
+      }
+    },
+    ".uaru-toast-content": {
+      "transition": "opacity 200ms ease",
+      "&[data-behind]": {
+        "opacity": "0"
+      },
+      "&[data-expanded]": {
+        "opacity": "1"
+      }
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      ".uaru-toast-spin": {
+        "animation": "uaru-toast-pulse 1.8s ease infinite"
+      },
+      ".uaru-toast-indeterminate": {
+        "width": "100%",
+        "transform": "none",
+        "animation": "uaru-toast-pulse 1.8s ease infinite"
+      },
+      ".uaru-toast-status-enter": {
+        "animation": "none",
+        "transition": "opacity 160ms ease"
+      },
+      ".uaru-toast-check-path": {
+        "animation": "none",
+        "stroke-dashoffset": "0"
+      },
+      ".uaru-toast-root": {
+        "transition": "opacity 180ms ease"
+      },
+      ".uaru-toast-root[data-placement][data-starting-style], .uaru-toast-root[data-placement][data-ending-style]": {
+        "transform": "none",
+        "opacity": "0"
+      }
+    }
+  },
+  "type": "registry:ui"
+}

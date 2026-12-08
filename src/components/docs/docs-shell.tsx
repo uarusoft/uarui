@@ -9,7 +9,10 @@ import {
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { DICTIONARIES, type Locale, withLocale } from "@/i18n/dictionaries";
-import { COMPONENT_CATALOG } from "@/lib/registry-catalog";
+import {
+  COMPONENT_CATALOG,
+  COMPONENT_CATEGORY_ORDER,
+} from "@/lib/registry-catalog";
 import { cn } from "@/lib/utils";
 
 export function DocsShell({
@@ -103,36 +106,43 @@ export function DocsShell({
               </ul>
             </div>
 
-            <div>
-              <p className="mb-2.5 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-muted-foreground">
-                {dict.components}
-              </p>
-              <ul className="flex flex-col gap-1">
-                {COMPONENT_CATALOG.filter((item) => !item.featured).map(
-                  (item) => {
-                    const href = withLocale(
-                      locale,
-                      `/docs/components/${item.slug}/`,
-                    );
-                    return (
-                      <li key={item.slug}>
-                        <Link
-                          href={href}
-                          className={cn(
-                            "block rounded-sm px-3 py-1.5 text-[14px] transition-colors",
-                            isActive(href)
-                              ? "bg-surface font-medium text-foreground"
-                              : "text-muted-foreground hover:bg-accent hover:text-foreground",
-                          )}
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    );
-                  },
-                )}
-              </ul>
-            </div>
+            {COMPONENT_CATEGORY_ORDER.map((category) => {
+              const items = COMPONENT_CATALOG.filter(
+                (item) => !item.featured && item.category === category,
+              );
+              if (items.length === 0) return null;
+
+              return (
+                <div key={category}>
+                  <p className="mb-2.5 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-muted-foreground">
+                    {dict.groups[category]}
+                  </p>
+                  <ul className="flex flex-col gap-1">
+                    {items.map((item) => {
+                      const href = withLocale(
+                        locale,
+                        `/docs/components/${item.slug}/`,
+                      );
+                      return (
+                        <li key={item.slug}>
+                          <Link
+                            href={href}
+                            className={cn(
+                              "block rounded-sm px-3 py-1.5 text-[14px] transition-colors",
+                              isActive(href)
+                                ? "bg-surface font-medium text-foreground"
+                                : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                            )}
+                          >
+                            {item.name}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </aside>
 

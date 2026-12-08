@@ -31,15 +31,26 @@ Direct JSON endpoints (CORS enabled):
 - `https://ui.uarusoft.com.br/r/card.json`
 - `https://ui.uarusoft.com.br/r/checkbox.json`
 - `https://ui.uarusoft.com.br/r/collapsible.json`
+- `https://ui.uarusoft.com.br/r/combobox.json`
+- `https://ui.uarusoft.com.br/r/date-picker.json`
+- `https://ui.uarusoft.com.br/r/date-range-picker.json`
+- `https://ui.uarusoft.com.br/r/dialog.json`
 - `https://ui.uarusoft.com.br/r/dropdown-menu.json`
+- `https://ui.uarusoft.com.br/r/field.json`
+- `https://ui.uarusoft.com.br/r/file-upload.json`
+- `https://ui.uarusoft.com.br/r/form.json`
 - `https://ui.uarusoft.com.br/r/input.json`
 - `https://ui.uarusoft.com.br/r/input-group.json`
 - `https://ui.uarusoft.com.br/r/label.json`
 - `https://ui.uarusoft.com.br/r/navigation-menu.json`
+- `https://ui.uarusoft.com.br/r/number-input.json`
 - `https://ui.uarusoft.com.br/r/pop-confirm.json`
 - `https://ui.uarusoft.com.br/r/popover.json`
+- `https://ui.uarusoft.com.br/r/progress.json`
 - `https://ui.uarusoft.com.br/r/select.json`
 - `https://ui.uarusoft.com.br/r/sheet.json`
+- `https://ui.uarusoft.com.br/r/sonner.json`
+- `https://ui.uarusoft.com.br/r/switch.json`
 - `https://ui.uarusoft.com.br/r/textarea.json`
 - `https://ui.uarusoft.com.br/r/time-picker.json`
 
